@@ -269,7 +269,22 @@
       margin-bottom: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);
     }
     .kid-name { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
-    .kid-sub { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+    .kid-sub { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+
+    .milk-goal {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .milk-goal.low { background: #fef3c7; color: #92400e; }
+    .milk-goal.ok { background: #dcfce7; color: #166534; }
+    .milk-goal.high { background: #ffedd5; color: #9a3412; }
+    .milk-tip { font-size: 11px; color: #1e40af; margin: 0 0 8px; line-height: 1.4; }
 
     .nut-row { margin-bottom: 8px; }
     .nut-label { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px; }
@@ -282,7 +297,7 @@
       margin-top: 10px; background: var(--info-light); border: 1px solid #bfdbfe;
       border-radius: 12px; padding: 10px;
     }
-    .milk-manager h4 { margin: 0 0 8px; font-size: 12.5px; color: #1e3a8a; }
+    .milk-manager h4 { margin: 0 0 6px; font-size: 12.5px; color: #1e3a8a; }
     .milk-row {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
       padding: 5px 0; border-bottom: 1px dashed #cbd5e1; font-size: 12px;
@@ -305,7 +320,7 @@
     .tt-row td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; }
     .tt-empty { color: #9ca3af; font-style: italic; }
 
-    .tip-filter { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tip-filter { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .filter-pill { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
     .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
@@ -321,18 +336,40 @@
 
     .shop-summary {
       background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fde68a;
-      border-radius: var(--radius); padding: 12px; margin-bottom: 12px;
+      border-radius: var(--radius); padding: 12px; margin-bottom: 10px;
       display: flex; justify-content: space-around; text-align: center;
     }
-    .shop-summary strong { display: block; font-size: 18px; color: #92400e; }
+    .shop-summary strong { display: block; font-size: 17px; color: #92400e; }
     .shop-summary span { font-size: 11px; color: #78350f; }
 
-    .shop-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 7px; display: flex; align-items: center; gap: 10px; font-size: 13px;
+    .day-shop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
     }
-    .shop-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .day-shop-card.is-selected-day { border-color: var(--primary); }
+
+    .day-shop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .day-shop-title { font-size: 13.5px; font-weight: 800; color: var(--primary-dark); }
+    .day-shop-meta { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+    .shop-item {
+      background: #f9fafb; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; margin-bottom: 6px; display: flex; align-items: center; gap: 9px; font-size: 12.5px;
+    }
+    .shop-item:last-child { margin-bottom: 0; }
+    .shop-item input { width: 17px; height: 17px; accent-color: var(--primary); flex-shrink: 0; }
     .shop-item.checked span { text-decoration: line-through; color: var(--muted); }
+    .shop-sub { color: var(--muted); font-size: 11px; margin-left: 4px; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; margin: 0 auto;
@@ -420,8 +457,24 @@
       var WEEK_THEMES = ["Cá & Hải sản", "Thịt lợn & Bò", "Gà & Đổi vị", "Cân bằng mùa vụ"];
 
       var KIDS = [
-        { id: "huyanh", name: "Huy Anh (Anh)", sub: "12 tuổi • 27kg • Sáng & Tối ở nhà", target: { kcal: 1200, pro: 42, ca: 1100, zn: 8.0, vitd: 500 } },
-        { id: "anphu", name: "An Phú (Em)", sub: "9 tuổi • 18kg • Sáng & Tối ở nhà", target: { kcal: 950, pro: 32, ca: 950, zn: 6.0, vitd: 450 } }
+        {
+          id: "huyanh",
+          name: "Huy Anh (Anh)",
+          sub: "12 tuổi • 27kg • Sáng & Tối ở nhà",
+          milkMin: 400,
+          milkMax: 600,
+          milkNote: "Gợi ý 400–600 ml/ngày (2–3 hộp): sau sáng 20p, xế chiều, hoặc trước ngủ 60p.",
+          target: { kcal: 1200, pro: 42, ca: 1100, zn: 8.0, vitd: 500 }
+        },
+        {
+          id: "anphu",
+          name: "An Phú (Em)",
+          sub: "9 tuổi • 18kg • Sáng & Tối ở nhà",
+          milkMin: 360,
+          milkMax: 540,
+          milkNote: "Gợi ý 360–540 ml/ngày (2–3 hộp): sau sáng 20p, xế chiều, hoặc trước ngủ 60p.",
+          target: { kcal: 950, pro: 32, ca: 950, zn: 6.0, vitd: 450 }
+        }
       ];
 
       var MILK_CATALOG = [
@@ -472,7 +525,7 @@
         return { key: "thu", label: "🍂 Mùa Thu" };
       }
 
-      var STORAGE_KEY = "family_meal_pro_v6";
+      var STORAGE_KEY = "family_meal_pro_v8";
 
       function getRealToday() {
         var now = new Date();
@@ -489,6 +542,7 @@
 
       var TODAY = getRealToday();
       var tipFilter = "all";
+      var shopMode = "by_day"; // "by_day" | "cumulative_to_day"
 
       function loadState() {
         try {
@@ -607,6 +661,45 @@
         return { kcal: Math.round(kcal), pro: Math.round(pro), ca: Math.round(ca), zn: Number(zn.toFixed(1)), vitd: Math.round(vitd), milkMl: milkMl, eggs: (b ? b.eggs : 0) + (dn ? dn.eggs : 0) };
       }
 
+      function getDayShoppingData(d) {
+        var key = makeKey(state.year, state.month, state.week, d);
+        var sel = state.selections[key] || {};
+        var dadHome = DAD_DINNER_DAYS.indexOf(d) >= 0;
+        var b = BREAKFAST_POOL.find(function (x) { return x.id === sel.b; });
+        var dn = DINNER_POOL.find(function (x) { return x.id === sel.d; });
+
+        var map = {};
+        var eggs = 0;
+        var milkMl = 0;
+
+        [b, dn].forEach(function (meal, idx) {
+          if (!meal) return;
+          meal.ingredients.forEach(function (ing) {
+            var qty = idx === 1 && dadHome && ing.perDad ? ing.qty + ing.perDad : ing.qty;
+            var k = ing.item + "__" + ing.unit;
+            if (!map[k]) map[k] = { item: ing.item, unit: ing.unit, qty: 0 };
+            map[k].qty += qty;
+            if (ing.item.toLowerCase().indexOf("trứng") >= 0) eggs += qty;
+          });
+        });
+
+        KIDS.forEach(function (kid) {
+          var log = getMilkForDay(key, kid.id);
+          MILK_CATALOG.forEach(function (m) {
+            var q = log[m.id] || 0;
+            if (q > 0) {
+              milkMl += m.ml * q;
+              var k = m.name + "__hộp/chai";
+              if (!map[k]) map[k] = { item: m.name, unit: "hộp/chai", qty: 0 };
+              map[k].qty += q;
+            }
+          });
+        });
+
+        var items = Object.keys(map).map(function (k) { return map[k]; });
+        return { day: d, dadHome: dadHome, hasMeals: Boolean(b || dn), items: items, eggs: eggs, milkMl: milkMl };
+      }
+
       window.changeMonth = function (delta) {
         state.month += delta;
         if (state.month < 1) { state.month = 12; state.year -= 1; }
@@ -648,6 +741,7 @@
         saveState(); renderTips();
       };
       window.setTipFilter = function (f) { tipFilter = f; renderTips(); };
+      window.setShopMode = function (m) { shopMode = m; renderShopping(); };
       window.toggleCheck = function (key) { state.checkedItems[key] = !state.checkedItems[key]; saveState(); renderShopping(); };
       window.closeModal = function () { document.getElementById("detailModal").classList.remove("open"); };
       window.openDetail = function (type, id) {
@@ -733,16 +827,23 @@
           KIDS.map(function (kid) {
             var vals = calcKidNutrition(kid.id);
             var log = getMilkForDay(key, kid.id);
+            var milkCls = vals.milkMl < kid.milkMin ? "low" : (vals.milkMl > kid.milkMax ? "high" : "ok");
+            var milkText = vals.milkMl < kid.milkMin
+              ? "⚠️ Thiếu " + (kid.milkMin - vals.milkMl) + "ml so với mức tối thiểu"
+              : (vals.milkMl > kid.milkMax
+                ? "ℹ️ Cao hơn mức gợi ý (" + kid.milkMax + "ml)"
+                : "✅ Đạt chuẩn sữa hôm nay");
             var milkRows = MILK_CATALOG.map(function (m) {
               return '<div class="milk-row"><div class="milk-info"><strong>' + m.name + "</strong><small>" + m.unit + " • " + m.ca + "mg Ca</small></div><div class=\"qty-ctrl\"><button class=\"qty-btn\" onclick=\"updateMilk('" + kid.id + "','" + m.id + "',-1)\">-</button><span class=\"qty-val\">" + (log[m.id] || 0) + '</span><button class="qty-btn" onclick="updateMilk(\'' + kid.id + "','" + m.id + '\',1)">+</button></div></div>';
             }).join("");
-            return '<div class="kid-card"><div class="kid-name">' + kid.name + '</div><div class="kid-sub">' + kid.sub + " • 🥚 " + vals.eggs + " • 🥛 " + vals.milkMl + "ml</div>" +
+            return '<div class="kid-card"><div class="kid-name">' + kid.name + '</div><div class="kid-sub">' + kid.sub + " • 🥚 " + vals.eggs + " quả trứng • 🥛 " + vals.milkMl + "ml sữa</div>" +
+              '<div class="milk-goal ' + milkCls + '">' + milkText + " (" + vals.milkMl + " / " + kid.milkMin + "–" + kid.milkMax + "ml)</div>" +
               renderBar("Calo", vals.kcal, kid.target.kcal, "kcal") +
               renderBar("Đạm", vals.pro, kid.target.pro, "g") +
               renderBar("Canxi", vals.ca, kid.target.ca, "mg") +
               renderBar("Kẽm", vals.zn, kid.target.zn, "mg") +
               renderBar("Vitamin D", vals.vitd, kid.target.vitd, "IU") +
-              '<div class="milk-manager"><h4>🥛 Sữa hôm nay</h4>' + milkRows + "</div></div>";
+              '<div class="milk-manager"><h4>🥛 Sữa hôm nay</h4><p class="milk-tip">' + kid.milkNote + "</p>" + milkRows + "</div></div>";
           }).join("");
       }
 
@@ -772,44 +873,89 @@
       }
 
       function renderShopping() {
-        var totals = {}, totalEggs = 0, totalMilkMl = 0;
-        for (var d = 0; d < 7; d++) {
-          var key = makeKey(state.year, state.month, state.week, d);
-          var sel = state.selections[key] || {};
-          var dadHome = DAD_DINNER_DAYS.indexOf(d) >= 0;
-          var b = BREAKFAST_POOL.find(function (x) { return x.id === sel.b; });
-          var dn = DINNER_POOL.find(function (x) { return x.id === sel.d; });
-          [b, dn].forEach(function (meal, idx) {
-            if (!meal) return;
-            meal.ingredients.forEach(function (ing) {
-              var qty = idx === 1 && dadHome && ing.perDad ? ing.qty + ing.perDad : ing.qty;
-              var k = ing.item + "__" + ing.unit;
-              if (!totals[k]) totals[k] = { item: ing.item, unit: ing.unit, qty: 0 };
-              totals[k].qty += qty;
-              if (ing.item.toLowerCase().indexOf("trứng") >= 0) totalEggs += qty;
+        var dayDataList = [];
+        for (var d = 0; d < 7; d++) dayDataList.push(getDayShoppingData(d));
+
+        var weekEggs = 0, weekMilkMl = 0;
+        var cumMap = {};
+        var cumEggs = 0, cumMilkMl = 0;
+
+        dayDataList.forEach(function (dd) {
+          weekEggs += dd.eggs;
+          weekMilkMl += dd.milkMl;
+
+          if (dd.day <= state.day) {
+            cumEggs += dd.eggs;
+            cumMilkMl += dd.milkMl;
+            dd.items.forEach(function (it) {
+              var k = it.item + "__" + it.unit;
+              if (!cumMap[k]) cumMap[k] = { item: it.item, unit: it.unit, qty: 0 };
+              cumMap[k].qty += it.qty;
             });
-          });
-          KIDS.forEach(function (kid) {
-            var log = getMilkForDay(key, kid.id);
-            MILK_CATALOG.forEach(function (m) {
-              var q = log[m.id] || 0;
-              if (q > 0) {
-                totalMilkMl += m.ml * q;
-                var k = m.name + "__hộp/chai";
-                if (!totals[k]) totals[k] = { item: m.name, unit: "hộp/chai", qty: 0 };
-                totals[k].qty += q;
-              }
-            });
-          });
+          }
+        });
+
+        var cumItems = Object.keys(cumMap).map(function (k) { return cumMap[k]; });
+
+        var headerHtml =
+          '<div class="shop-summary">' +
+            '<div><strong>' + cumEggs + " / " + weekEggs + "</strong><span>Trứng (lũy kế / tuần)</span></div>" +
+            '<div><strong>' + (cumMilkMl / 1000).toFixed(1) + " / " + (weekMilkMl / 1000).toFixed(1) + "L</strong><span>Sữa (lũy kế / tuần)</span></div>" +
+          "</div>" +
+          '<div class="tip-filter">' +
+            '<button class="filter-pill ' + (shopMode === "by_day" ? "active" : "") + '" onclick="setShopMode(\'by_day\')">Theo từng ngày + lũy kế</button>' +
+            '<button class="filter-pill ' + (shopMode === "cumulative_to_day" ? "active" : "") + '" onclick="setShopMode(\'cumulative_to_day\')">Bảng lũy kế tới ' + DAYS[state.day] + "</button>" +
+          "</div>";
+
+        if (shopMode === "cumulative_to_day") {
+          var cumBody = cumItems.length === 0
+            ? '<div class="locked-box">Chưa có nguyên liệu từ T2 tới ' + DAY_FULL[state.day] + ".</div>"
+            : '<div class="day-shop-card is-selected-day">' +
+                '<div class="day-shop-head"><span class="day-shop-title">📦 Lũy kế T2 → ' + DAYS[state.day] + '</span><span class="day-shop-meta">' + cumItems.length + " mục</span></div>" +
+                cumItems.map(function (it) {
+                  var ck = "cum_" + state.year + "_" + state.month + "_w" + state.week + "_d" + state.day + "_" + it.item;
+                  var checked = Boolean(state.checkedItems[ck]);
+                  return '<label class="shop-item ' + (checked ? "checked" : "") + '"><input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleCheck(\'' + ck + '\')" /><span><strong>' + it.item + "</strong>: " + it.qty + " " + it.unit + "</span></label>";
+                }).join("") +
+              "</div>";
+          document.getElementById("tab-shopping").innerHTML = headerHtml + cumBody;
+          return;
         }
-        var items = Object.keys(totals).map(function (k) { return totals[k]; });
-        document.getElementById("tab-shopping").innerHTML =
-          '<div class="shop-summary"><div><strong>' + totalEggs + " quả</strong><span>Trứng tuần</span></div><div><strong>" + (totalMilkMl / 1000).toFixed(1) + " lít</strong><span>Sữa tuần</span></div></div>" +
-          (items.length === 0 ? '<div class="locked-box">Chưa có nguyên liệu.</div>' : items.map(function (it) {
-            var ck = state.year + "_" + state.month + "_w" + state.week + "_" + it.item;
-            var checked = Boolean(state.checkedItems[ck]);
-            return '<label class="shop-item ' + (checked ? "checked" : "") + '"><input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleCheck(\'' + ck + '\')" /><span><strong>' + it.item + "</strong>: " + it.qty + " " + it.unit + "</span></label>";
-          }).join(""));
+
+        var runningMap = {};
+        var runningEggs = 0;
+
+        var cardsHtml = dayDataList.map(function (dd) {
+          runningEggs += dd.eggs;
+          dd.items.forEach(function (it) {
+            var k = it.item + "__" + it.unit;
+            if (!runningMap[k]) runningMap[k] = { item: it.item, unit: it.unit, qty: 0 };
+            runningMap[k].qty += it.qty;
+          });
+
+          var isSel = dd.day === state.day;
+          var rows = dd.items.length === 0
+            ? '<div class="tt-empty" style="font-size:12px;">Chưa chọn món cho ngày này.</div>'
+            : dd.items.map(function (it) {
+                var ck = "day_" + state.year + "_" + state.month + "_w" + state.week + "_d" + dd.day + "_" + it.item;
+                var checked = Boolean(state.checkedItems[ck]);
+                var cumQty = runningMap[it.item + "__" + it.unit].qty;
+                return '<label class="shop-item ' + (checked ? "checked" : "") + '">' +
+                  '<input type="checkbox" ' + (checked ? "checked" : "") + ' onchange="toggleCheck(\'' + ck + '\')" />' +
+                  '<span><strong>' + it.item + "</strong>: " + it.qty + " " + it.unit +
+                  '<span class="shop-sub">(lũy kế: ' + cumQty + " " + it.unit + ")</span></span></label>";
+              }).join("");
+
+          return '<div class="day-shop-card ' + (isSel ? "is-selected-day" : "") + '">' +
+            '<div class="day-shop-head">' +
+              '<span class="day-shop-title">' + DAY_FULL[dd.day] + (isSel ? " • Đang chọn" : "") + "</span>" +
+              '<span class="day-shop-meta">' + (dd.dadHome ? "4ng tối" : "3ng") + " • LK trứng: " + runningEggs + "</span>" +
+            "</div>" +
+            rows +
+          "</div>";
+        }).join("");
+
+        document.getElementById("tab-shopping").innerHTML = headerHtml + cardsHtml;
       }
 
       function renderAll() {
