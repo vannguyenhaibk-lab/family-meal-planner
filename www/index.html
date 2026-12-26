@@ -27,29 +27,34 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: #d8e1d6;
       color: var(--text);
-      display: flex;
-      justify-content: center;
       min-height: 100vh;
     }
 
-    /* Khung ứng dụng Mobile-First */
+    body {
+      display: block;
+    }
+
     .app-shell {
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
+      margin: 0 auto;
       background: var(--bg);
       position: relative;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
       box-shadow: 0 0 32px rgba(0, 0, 0, 0.14);
     }
 
-    /* Header cố định */
     .app-header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
@@ -89,7 +94,6 @@
       white-space: nowrap;
     }
 
-    /* Bộ chọn Tháng / Năm */
     .month-bar {
       display: flex;
       justify-content: space-between;
@@ -116,7 +120,6 @@
       font-weight: 700;
     }
 
-    /* Bộ chọn Tuần 1-4 */
     .week-bar {
       display: flex;
       align-items: center;
@@ -160,7 +163,6 @@
       white-space: nowrap;
     }
 
-    /* Thanh chọn Thứ */
     .day-strip {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -189,7 +191,6 @@
     .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .day-pill.active .d-name, .day-pill.active .d-status { color: #fff; }
 
-    /* Nội dung chính */
     .content {
       flex: 1;
       padding: 12px 12px 86px;
@@ -251,7 +252,6 @@
 
     .section-chip.dad-home { background: #dbeafe; color: #1e40af; }
 
-    /* Thẻ món ăn */
     .meal-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -340,7 +340,6 @@
       line-height: 1.45;
     }
 
-    /* Tab Dinh dưỡng & Sữa */
     .kid-card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -368,11 +367,7 @@
       padding: 10px;
     }
 
-    .milk-manager h4 {
-      margin: 0 0 8px;
-      font-size: 12.5px;
-      color: #1e3a8a;
-    }
+    .milk-manager h4 { margin: 0 0 8px; font-size: 12.5px; color: #1e3a8a; }
 
     .milk-row {
       display: flex;
@@ -388,11 +383,7 @@
     .milk-info { flex: 1; }
     .milk-info small { display: block; color: #475569; font-size: 10.5px; }
 
-    .qty-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .qty-ctrl { display: flex; align-items: center; gap: 5px; }
 
     .qty-btn {
       width: 26px;
@@ -405,14 +396,8 @@
       cursor: pointer;
     }
 
-    .qty-val {
-      min-width: 18px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 12px;
-    }
+    .qty-val { min-width: 18px; text-align: center; font-weight: 700; font-size: 12px; }
 
-    /* Tab Lịch tuần (Thời khóa biểu) */
     .timetable {
       width: 100%;
       border-collapse: separate;
@@ -420,18 +405,9 @@
       font-size: 12px;
     }
 
-    .timetable th {
-      text-align: left;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 8px 4px;
-    }
+    .timetable th { text-align: left; font-size: 11px; color: var(--muted); padding: 0 8px 4px; }
 
-    .tt-row {
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      cursor: pointer;
-    }
+    .tt-row { background: var(--surface); box-shadow: var(--shadow); cursor: pointer; }
 
     .tt-row td {
       padding: 9px 8px;
@@ -455,12 +431,7 @@
 
     .tt-empty { color: #9ca3af; font-style: italic; }
 
-    /* Tab Kiến thức */
-    .tip-filter {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .tip-filter { display: flex; gap: 6px; margin-bottom: 10px; }
 
     .filter-pill {
       padding: 5px 11px;
@@ -473,11 +444,7 @@
       cursor: pointer;
     }
 
-    .filter-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .tip-card {
       background: var(--surface);
@@ -488,10 +455,7 @@
       box-shadow: var(--shadow);
     }
 
-    .tip-card.today-tip {
-      border: 1.5px solid var(--accent);
-      background: #fffdfb;
-    }
+    .tip-card.today-tip { border: 1.5px solid var(--accent); background: #fffdfb; }
 
     .tip-cat {
       display: inline-block;
@@ -506,7 +470,6 @@
 
     .tip-title { font-size: 14.5px; font-weight: 800; margin: 0 0 5px; }
     .tip-body { font-size: 12.5px; color: #374151; line-height: 1.5; margin: 0 0 10px; }
-
     .tip-actions { display: flex; gap: 8px; }
 
     .tip-btn {
@@ -524,7 +487,6 @@
     .tip-btn.done { background: var(--primary-light); border-color: #86efac; color: var(--primary-dark); }
     .tip-btn.fav { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
 
-    /* Tab Đi chợ */
     .shop-summary {
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
       border: 1px solid #fde68a;
@@ -554,10 +516,12 @@
     .shop-item input { width: 18px; height: 18px; accent-color: var(--primary); }
     .shop-item.checked span { text-decoration: line-through; color: var(--muted); }
 
-    /* Bottom Navigation 5 Tab */
     .bottom-nav {
       position: fixed;
       bottom: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
       width: 100%;
       max-width: 440px;
       background: #ffffff;
@@ -585,7 +549,6 @@
     .nav-btn .ico { font-size: 18px; line-height: 1.1; }
     .nav-btn.active { color: var(--primary); }
 
-    /* Bottom Sheet Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -706,10 +669,8 @@
   </div>
 
   <script>
-    // ======= HẰNG SỐ GIA ĐÌNH =======
     const DAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
     const DAY_FULL = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"];
-    // Bố ăn tối vào T4 (2), T5 (3), T7 (5), CN (6)
     const DAD_DINNER_DAYS = [2, 3, 5, 6];
 
     const WEEK_THEMES = [
@@ -724,7 +685,6 @@
       { id: "anphu", name: "An Phú (Em)", sub: "9 tuổi • 18kg • Sáng & Tối ở nhà", target: { kcal: 950, pro: 32, ca: 950, zn: 6.0, vitd: 450 } }
     ];
 
-    // ======= DANH MỤC SỮA (CHỌN RIÊNG CHO HUY ANH & AN PHÚ) =======
     const MILK_CATALOG = [
       { id: "soy", name: "Sữa đậu nành", unit: "hộp 200ml", ml: 200, kcal: 120, pro: 6.5, ca: 180, zn: 0.5, vitd: 40 },
       { id: "vnm_straw", name: "Vinamilk hương dâu", unit: "hộp 180ml", ml: 180, kcal: 145, pro: 5.4, ca: 210, zn: 0.7, vitd: 90 },
@@ -734,7 +694,6 @@
       { id: "walnut_milk", name: "Sữa hạt óc chó", unit: "hộp 180ml", ml: 180, kcal: 110, pro: 3.2, ca: 140, zn: 0.6, vitd: 60 }
     ];
 
-    // ======= KHO BỮA SÁNG (THIÊN VỀ TRỨNG GÀ 1-2 QUẢ/BÉ) =======
     const BREAKFAST_POOL = [
       {
         id: "b1", name: "Bánh mì trứng ốp la phô mai", group: "egg_dairy", eggs: 1, seasons: ["all"],
@@ -828,7 +787,6 @@
       }
     ];
 
-    // ======= KHO BỮA TỐI (KHÔNG DÙNG TRỨNG GÀ - eggs: 0, PHONG PHÚ THỊT LỢN) =======
     const DINNER_POOL = [
       {
         id: "d1", name: "Thịt nạc rang cháy cạnh & canh rau ngót thịt bằm", group: "pork", eggs: 0, seasons: ["all"],
@@ -943,7 +901,6 @@
       }
     ];
 
-    // ======= KHO KIẾN THỨC DINH DƯỠNG =======
     const TIPS_POOL = [
       { id: "t1", cat: "Thứ tự ăn", title: "Quy tắc Rau → Đạm → Tinh bột", body: "Cho Huy Anh & An Phú ăn rau và canh trước, sau đó đến thịt/cá/trứng, cuối cùng mới ăn cơm. Cách này giúp ổn định đường huyết, tránh tích mỡ thừa và tối ưu hormone tăng trưởng." },
       { id: "t2", cat: "Protein", title: "Trứng gà buổi sáng là đạm vàng", body: "Protein và Choline trong lòng đỏ trứng gà có độ hấp thu gần như cao nhất. Duy trì 1–2 quả vào bữa sáng giúp trẻ no lâu, tập trung học tập tốt hơn." },
@@ -954,7 +911,6 @@
       { id: "t7", cat: "Kẽm & Vị giác", title: "Vì sao thịt bò và sườn giúp ăn ngon?", body: "Kẽm tham gia tái tạo nụ vị giác. Trẻ nhẹ cân thường dễ thiếu kẽm, nên xen kẽ thịt bò, sườn heo, tôm tươi đều đặn trong tuần." }
     ];
 
-    // ======= MÙA / THỜI TIẾT MIỀN BẮC =======
     function getSeasonInfo(month1to12) {
       if ([12, 1, 2].includes(month1to12)) return { key: "dong", label: "❄️ Mùa Đông" };
       if ([3, 4].includes(month1to12)) return { key: "xuan", label: "🌸 Mùa Xuân" };
@@ -962,7 +918,6 @@
       return { key: "thu", label: "🍂 Mùa Thu" };
     }
 
-    // ======= TRẠNG THÁI & LƯU TRỮ YYYY_MM_wW_dD =======
     const STORAGE_KEY = "family_meal_pro_v5";
 
     function getRealToday() {
@@ -992,8 +947,8 @@
         week: TODAY.week,
         day: TODAY.day,
         activeTab: "menu",
-        selections: {},     // { "2026_m12_w0_d0": { b: "b1", d: "d1" } }
-        milkLogs: {},       // { "2026_m12_w0_d0": { huyanh: { fresh_no_sugar: 2 }, anphu: { th_chumiu: 2 } } }
+        selections: {},
+        milkLogs: {},
         checkedItems: {},
         tipsRead: {},
         tipsFav: {},
@@ -1006,103 +961,7 @@
     }
 
     function makeKey(y, m, w, d) {
-      return `${y}_m${String(m).padStart(2, "0")}_w${w}_d${d}`;
-    }
-
-    function getCurrentKey() {
-      return makeKey(state.year, state.month, state.week, state.day);
-    }
-
-    function getMilkForDay(key, kidId) {
-      if (!state.milkLogs[key]) state.milkLogs[key] = {};
-      if (!state.milkLogs[key][kidId]) {
-        // Mặc định ban đầu: Huy Anh 1 sữa tươi + 1 sữa đậu nành, An Phú 1 TH Chu Miu + 1 Vinamilk dâu
-        state.milkLogs[key][kidId] = kidId === "huyanh"
-          ? { fresh_no_sugar: 1, soy: 1 }
-          : { th_chumiu: 1, vnm_straw: 1 };
-      }
-      return state.milkLogs[key][kidId];
-    }
-
-    // ======= THUẬT TOÁN AI GỢI Ý #1 - #4 KÈM LÝ DO =======
-    function seededShuffle(arr, seed) {
-      const list = [...arr];
-      let s = seed + 31;
-      for (let i = list.length - 1; i > 0; i--) {
-        s = (s * 9301 + 49297) % 233280;
-        const j = Math.floor((s / 233280) * (i + 1));
-        [list[i], list[j]] = [list[j], list[i]];
-      }
-      return list;
-    }
-
-    function getRecentGroups(type, count) {
-      const groups = [];
-      const ids = [];
-      for (let i = 1; i <= count; i++) {
-        let d = state.day - i;
-        let w = state.week;
-        if (d < 0) {
-          d = 7 + d;
-          w = Math.max(0, w - 1);
-        }
-        const sel = state.selections[makeKey(state.year, state.month, w, d)];
-        if (sel && sel[type]) {
-          const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL;
-          const found = pool.find(x => x.id === sel[type]);
-          if (found) {
-            groups.push(found.group);
-            ids.push(found.id);
-          }
-        }
-      }
-      return { groups, ids };
-    }
-
-    function getAIRecommendations(type) {
-      const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL;
-      const season = getSeasonInfo(state.month).key;
-      const recent = getRecentGroups(type, 3);
-      const todaySel = state.selections[getCurrentKey()] || {};
-      const todayBreakfast = BREAKFAST_POOL.find(x => x.id === todaySel.b);
-
-      const seed = state.year * 1000 + state.month * 97 + (state.week + 1) * 31 + (state.day + 1) * 13 + state.shuffleSeed;
-      const candidates = seededShuffle(pool, seed);
-
-      const scored = candidates.map(item => {
-        let score = 50;
-        const reasons = [];
-
-        if (recent.ids.includes(item.id)) {
-          score -= 38;
-          reasons.push("Trùng món 2–3 ngày gần đây");
-        } else if (recent.groups.includes(item.group)) {
-          score -= 14;
-          reasons.push("Trùng nhóm đạm gần đây");
-        } else if (recent.ids.length > 0) {
-          score += 16;
-          reasons.push("Đổi vị khác 2–3 ngày trước");
-        }
-
-        if (item.seasons.includes("all") || item.seasons.includes(season)) {
-          score += 8;
-          if (item.seasons.includes(season)) reasons.push("Hợp thời tiết " + getSeasonInfo(state.month).label.replace(/^.+\s/, ""));
-        }
-
-        if (type === "d" && todayBreakfast) {
-          if (item.group !== todayBreakfast.group) {
-            score += 12;
-            reasons.push("Cân đối đạm khác bữa sáng");
-          }
-          if (item.group === "pork") {
-            score += 6;
-            reasons.push("Món thịt lợn dễ ăn, hợp khẩu vị");
-          }
-        }
-
-        if (type === "b" && item.eggs >= 1) {
-          score += 6;
-          reasons.push(`Ưu tiên ${item.eggs} quả trứng/bé sáng`);
+      return `${y}_m${String(m).padStart(2, "0")}_w${w}_d${d}`; }  function getCurrentKey() { return makeKey(state.year, state.month, state.week, state.day); }  function getMilkForDay(key, kidId) { if (!state.milkLogs[key]) state.milkLogs[key] = {}; if (!state.milkLogs[key][kidId]) { state.milkLogs[key][kidId] = kidId === "huyanh" ? { fresh_no_sugar: 1, soy: 1 } : { th_chumiu: 1, vnm_straw: 1 }; } return state.milkLogs[key][kidId]; }  function seededShuffle(arr, seed) { const list = [...arr]; let s = seed + 31; for (let i = list.length - 1; i > 0; i--) { s = (s * 9301 + 49297) \% 233280; const j = Math.floor((s / 233280) * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; } return list; }  function getRecentGroups(type, count) { const groups = []; const ids = []; for (let i = 1; i <= count; i++) { let d = state.day - i; let w = state.week; if (d < 0) { d = 7 + d; w = Math.max(0, w - 1); } const sel = state.selections[makeKey(state.year, state.month, w, d)]; if (sel && sel[type]) { const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL; const found = pool.find(x => x.id === sel[type]); if (found) { groups.push(found.group); ids.push(found.id); } } } return { groups, ids }; }  function getAIRecommendations(type) { const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL; const season = getSeasonInfo(state.month).key; const recent = getRecentGroups(type, 3); const todaySel = state.selections[getCurrentKey()] \vert{}\vert{} {}; const todayBreakfast = BREAKFAST_POOL.find(x => x.id === todaySel.b);  const seed = state.year * 1000 + state.month * 97 + (state.week + 1) * 31 + (state.day + 1) * 13 + state.shuffleSeed; const candidates = seededShuffle(pool, seed);  const scored = candidates.map(item => { let score = 50; const reasons = [];  if (recent.ids.includes(item.id)) { score -= 38; reasons.push("Trùng món 2–3 ngày gần đây"); } else if (recent.groups.includes(item.group)) { score -= 14; reasons.push("Trùng nhóm đạm gần đây"); } else if (recent.ids.length > 0) { score += 16; reasons.push("Đổi vị khác 2–3 ngày trước"); }  if (item.seasons.includes("all") \vert{}\vert{} item.seasons.includes(season)) { score += 8; if (item.seasons.includes(season)) reasons.push("Hợp thời tiết " + getSeasonInfo(state.month).label.replace(/^.+\s/, "")); }  if (type === "d" && todayBreakfast) { if (item.group !== todayBreakfast.group) { score += 12; reasons.push("Cân đối đạm khác bữa sáng"); } if (item.group === "pork") { score += 6; reasons.push("Món thịt lợn dễ ăn, hợp khẩu vị"); } }  if (type === "b" && item.eggs >= 1) { score += 6; reasons.push(`Ưu tiên ${item.eggs} quả trứng/bé sáng`);
         }
 
         return {
@@ -1116,7 +975,6 @@
       return scored.slice(0, 4);
     }
 
-    // ======= TÍNH TOÁN DINH DƯỠNG (MÓN ĂN + SỮA RIÊNG TỪNG BÉ) =======
     function calcKidNutrition(kidId) {
       const key = getCurrentKey();
       const sel = state.selections[key] || {};
@@ -1155,7 +1013,6 @@
       };
     }
 
-    // ======= TƯƠNG TÁC =======
     function changeMonth(delta) {
       state.month += delta;
       if (state.month < 1) { state.month = 12; state.year -= 1; }
@@ -1175,64 +1032,7 @@
         btn.classList.toggle("active", btn.dataset.tab === tab);
       });
       ["menu", "nutrition", "weekly", "tips", "shopping"].forEach(id => {
-        document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tab);
-      });
-      renderAll();
-    }
-
-    function chooseMeal(type, id) {
-      const k = getCurrentKey();
-      if (!state.selections[k]) state.selections[k] = {};
-      state.selections[k][type] = id;
-      saveState();
-
-      // Chốt xong cả Sáng + Tối hôm nay -> tự chuyển sang Ngày mai
-      if (type === "d" && state.selections[k].b && state.selections[k].d && state.day < 6) {
-        const nextDay = state.day + 1;
-        renderAll();
-        setTimeout(() => {
-          state.day = nextDay;
-          saveState();
-          renderAll();
-        }, 650);
-        return;
-      }
-      renderAll();
-    }
-
-    function updateMilk(kidId, milkId, delta) {
-      const key = getCurrentKey();
-      const log = getMilkForDay(key, kidId);
-      const next = Math.max(0, (log[milkId] || 0) + delta);
-      log[milkId] = next;
-      saveState();
-      renderNutrition();
-      renderShopping();
-    }
-
-    function toggleTip(type, tipId) {
-      if (type === "read") state.tipsRead[tipId] = !state.tipsRead[tipId];
-      if (type === "fav") state.tipsFav[tipId] = !state.tipsFav[tipId];
-      saveState();
-      renderTips();
-    }
-
-    function setTipFilter(f) { tipFilter = f; renderTips(); }
-
-    function toggleCheck(key) {
-      state.checkedItems[key] = !state.checkedItems[key];
-      saveState();
-      renderShopping();
-    }
-
-    function openDetail(type, id) {
-      const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL;
-      const item = pool.find(x => x.id === id);
-      if (!item) return;
-      const dadHome = DAD_DINNER_DAYS.includes(state.day);
-      const ingHtml = item.ingredients.map(i => {
-        const qty = type === "d" && dadHome && i.perDad ? i.qty + i.perDad : i.qty;
-        return `<li><strong>${i.item}:</strong> ${qty} ${i.unit}</li>`;
+        document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tab); }); renderAll(); }  function chooseMeal(type, id) { const k = getCurrentKey(); if (!state.selections[k]) state.selections[k] = {}; state.selections[k][type] = id; saveState();  if (type === "d" && state.selections[k].b && state.selections[k].d && state.day < 6) { const nextDay = state.day + 1; renderAll(); setTimeout(() => { state.day = nextDay; saveState(); renderAll(); }, 650); return; } renderAll(); }  function updateMilk(kidId, milkId, delta) { const key = getCurrentKey(); const log = getMilkForDay(key, kidId); const next = Math.max(0, (log[milkId] \vert{}\vert{} 0) + delta); log[milkId] = next; saveState(); renderNutrition(); renderShopping(); }  function toggleTip(type, tipId) { if (type === "read") state.tipsRead[tipId] = !state.tipsRead[tipId]; if (type === "fav") state.tipsFav[tipId] = !state.tipsFav[tipId]; saveState(); renderTips(); }  function setTipFilter(f) { tipFilter = f; renderTips(); }  function toggleCheck(key) { state.checkedItems[key] = !state.checkedItems[key]; saveState(); renderShopping(); }  function openDetail(type, id) { const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL; const item = pool.find(x => x.id === id); if (!item) return; const dadHome = DAD_DINNER_DAYS.includes(state.day); const ingHtml = item.ingredients.map(i => { const qty = type === "d" && dadHome && i.perDad ? i.qty + i.perDad : i.qty; return `<li><strong>${i.item}:</strong> ${qty}${i.unit}</li>`;
       }).join("");
 
       document.getElementById("modalBody").innerHTML = `
@@ -1263,7 +1063,6 @@
 
     function closeModal() { document.getElementById("detailModal").classList.remove("open"); }
 
-    // ======= RENDER GIAO DIỆN =======
     function renderHeaderAndDays() {
       document.getElementById("todaySubtitle").textContent = `Hôm nay: ${TODAY.dateStr}`;
       document.getElementById("seasonBadge").textContent = getSeasonInfo(state.month).label;
@@ -1348,7 +1147,7 @@
       const cls = pct >= 90 ? "high" : pct < 50 ? "low" : "";
       return `
         <div class="nut-row">
-          <div class="nut-label"><span>${label}</span><strong>${val} / ${target} ${unit} (${pct}%)</strong></div>
+          <div class="nut-label"><span>${label}</span><strong>${val} /${target} ${unit} (${pct}%)</strong></div>
           <div class="progress-track"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>
         </div>
       `;
@@ -1383,8 +1182,7 @@
             ${renderBar("Kẽm", vals.zn, kid.target.zn, "mg")}
             ${renderBar("Vitamin D", vals.vitd, kid.target.vitd, "IU")}
             <div class="milk-manager">
-              <h4>🥛 Danh mục sữa hôm nay (${kid.name})</h4>
-              ${milkRows}
+              <h4>🥛 Danh mục sữa hôm nay (${kid.name})</h4>${milkRows}
             </div>
           </div>
         `;
@@ -1465,1538 +1263,7 @@
           const isDinner = idx === 1;
           meal.ingredients.forEach(ing => {
             const qty = isDinner && dadHome && ing.perDad ? ing.qty + ing.perDad : ing.qty;
-            const k = `${ing.item}__${ing.unit}`;
-            if (!totals[k]) totals[k] = { item: ing.item, unit: ing.unit, qty: 0 };
-            totals[k].qty += qty;
-            if (ing.item.toLowerCase().includes("trứng")) totalEggs += qty;
-          });
-        });
-
-        KIDS.forEach(kid => {
-          const log = getMilkForDay(key, kid.id);
-          MILK_CATALOG.forEach(m => {
-            const q = log[m.id] || 0;
-            if (q > 0) {
-              totalMilkMl += m.ml * q;
-              const k = `${m.name}__hộp/chai`;
-              if (!totals[k]) totals[k] = { item: m.name, unit: "hộp/chai", qty: 0 };
-              totals[k].qty += q;
-            }
-          });
-        });
-      }
-
-      const items = Object.values(totals);
-      document.getElementById("tab-shopping").innerHTML = `
-        <div class="shop-summary">
-          <div><strong>${totalEggs} quả</strong><span>Tổng trứng gà tuần</span></div>
-          <div><strong>${(totalMilkMl / 1000).toFixed(1)} lít</strong><span>Tổng sữa tuần (2 bé)</span></div>
-        </div>
-        ${items.length === 0
-          ? `<div class="locked-box">Chưa có nguyên liệu. Hãy chọn món trong tab <strong>Thực đơn</strong>.</div>`
-          : items.map(it => {
-              const ck = `${state.year}_${state.month}_w${state.week}_${it.item}`;
-              const checked = Boolean(state.checkedItems[ck]);
-              return `<label class="shop-item ${checked ? "checked" : ""}"><input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${ck}')" /><span><strong>${it.item}</strong>: ${it.qty} ${it.unit}</span></label>`;
-            }).join("")}
-      `;
-    }
-
-    function renderAll() {
-      renderHeaderAndDays();
-      renderMenu();
-      renderNutrition();
-      renderWeekly();
-      renderTips();
-      renderShopping();
-    }
-
-    window.onload = renderAll;
-  </script>
-</body>
-</html>
-``````html
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Thực Đơn Gia Đình & Tăng Chiều Cao (Pro)</title>
-  <style>
-    :root {
-      --bg: #f3f6f2;
-      --surface: #ffffff;
-      --primary: #2f7350;
-      --primary-dark: #1f5137;
-      --primary-light: #e5f2eb;
-      --accent: #e07436;
-      --accent-light: #fff1e8;
-      --info: #2563eb;
-      --info-light: #eff6ff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --radius: 16px;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #d8e1d6;
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    /* Khung ứng dụng Mobile-First */
-    .app-shell {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      background: var(--bg);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 0 32px rgba(0, 0, 0, 0.14);
-    }
-
-    /* Header cố định */
-    .app-header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      padding: 14px 14px 10px;
-      position: sticky;
-      top: 0;
-      z-index: 25;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .app-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.2px;
-    }
-
-    .today-subtitle {
-      font-size: 11.5px;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    .season-badge {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Bộ chọn Tháng / Năm */
-    .month-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(0, 0, 0, 0.16);
-      border-radius: 10px;
-      padding: 5px 8px;
-      margin-top: 9px;
-    }
-
-    .month-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: #fff;
-      width: 28px;
-      height: 26px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .month-label {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* Bộ chọn Tuần 1-4 */
-    .week-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .week-bar::-webkit-scrollbar { display: none; }
-
-    .week-pills { display: flex; gap: 5px; }
-
-    .week-pill {
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .week-pill.active {
-      background: #fff;
-      color: var(--primary-dark);
-      border-color: #fff;
-    }
-
-    .btn-shuffle {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* Thanh chọn Thứ */
-    .day-strip {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 10px;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .day-strip::-webkit-scrollbar { display: none; }
-
-    .day-pill {
-      min-width: 54px;
-      padding: 6px 6px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #fafafa;
-      text-align: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .day-pill .d-name { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .day-pill .d-status { font-size: 10px; margin-top: 2px; font-weight: 700; color: var(--primary); }
-    .day-pill.today { border-color: var(--accent); }
-    .day-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .day-pill.active .d-name, .day-pill.active .d-status { color: #fff; }
-
-    /* Nội dung chính */
-    .content {
-      flex: 1;
-      padding: 12px 12px 86px;
-      overflow-y: auto;
-    }
-
-    .banner {
-      background: var(--accent-light);
-      border: 1px solid #f7c7a8;
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: #7c3a14;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .banner.success {
-      background: var(--primary-light);
-      border-color: #a9d5bc;
-      color: var(--primary-dark);
-    }
-
-    .banner button {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 14px 2px 8px;
-      gap: 6px;
-    }
-
-    .section-title { font-size: 14px; font-weight: 800; margin: 0; color: var(--text); }
-
-    .section-chip {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      white-space: nowrap;
-    }
-
-    .section-chip.dad-home { background: #dbeafe; color: #1e40af; }
-
-    /* Thẻ món ăn */
-    .meal-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-    }
-
-    .meal-card.rank-1 { border-color: var(--accent); background: #fffdfb; }
-    .meal-card.selected { border-color: var(--primary); background: #f3fbf6; }
-
-    .card-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-    .badge { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
-    .badge-rank1 { background: var(--accent); color: #fff; }
-    .badge-rank { background: #f3f4f6; color: #374151; }
-    .badge-selected { background: var(--primary); color: #fff; }
-    .badge-egg { background: #fef3c7; color: #92400e; }
-    .badge-noegg { background: #e0f2fe; color: #075985; }
-    .badge-pork { background: #fce7f3; color: #9d174d; }
-
-    .ai-reason {
-      background: #f8fafc;
-      border-left: 3px solid var(--accent);
-      padding: 5px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      color: #475569;
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .meal-name { font-size: 14.5px; font-weight: 700; margin: 0 0 4px; line-height: 1.3; }
-    .meal-desc { font-size: 12px; color: var(--muted); margin: 0 0 8px; line-height: 1.4; }
-
-    .meal-meta {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      background: #f6f8f6;
-      border-radius: 10px;
-      padding: 6px;
-      margin-bottom: 9px;
-      text-align: center;
-      font-size: 10.5px;
-    }
-
-    .meal-meta strong { display: block; font-size: 12px; color: var(--primary-dark); }
-
-    .card-actions { display: flex; gap: 8px; }
-
-    .btn-detail {
-      flex: 1;
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-select {
-      flex: 1.35;
-      padding: 8px;
-      border-radius: 10px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .meal-card.selected .btn-select { background: var(--primary-dark); }
-
-    .locked-box {
-      background: #f3f4f6;
-      border: 1.5px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 16px 14px;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    /* Tab Dinh dưỡng & Sữa */
-    .kid-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 13px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .kid-name { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
-    .kid-sub { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
-
-    .nut-row { margin-bottom: 8px; }
-    .nut-label { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px; }
-    .progress-track { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
-    .progress-fill.high { background: var(--accent); }
-    .progress-fill.low { background: var(--info); }
-
-    .milk-manager {
-      margin-top: 10px;
-      background: var(--info-light);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 10px;
-    }
-
-    .milk-manager h4 {
-      margin: 0 0 8px;
-      font-size: 12.5px;
-      color: #1e3a8a;
-    }
-
-    .milk-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 0;
-      border-bottom: 1px dashed #cbd5e1;
-      font-size: 12px;
-    }
-    .milk-row:last-child { border-bottom: none; }
-
-    .milk-info { flex: 1; }
-    .milk-info small { display: block; color: #475569; font-size: 10.5px; }
-
-    .qty-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid #93c5fd;
-      background: #fff;
-      color: #1d4ed8;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .qty-val {
-      min-width: 18px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    /* Tab Lịch tuần (Thời khóa biểu) */
-    .timetable {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0 6px;
-      font-size: 12px;
-    }
-
-    .timetable th {
-      text-align: left;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 8px 4px;
-    }
-
-    .tt-row {
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      cursor: pointer;
-    }
-
-    .tt-row td {
-      padding: 9px 8px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .tt-row td:first-child {
-      border-left: 1px solid var(--border);
-      border-radius: 12px 0 0 12px;
-      font-weight: 800;
-      width: 58px;
-      color: var(--primary-dark);
-    }
-
-    .tt-row td:last-child {
-      border-right: 1px solid var(--border);
-      border-radius: 0 12px 12px 0;
-    }
-
-    .tt-empty { color: #9ca3af; font-style: italic; }
-
-    /* Tab Kiến thức */
-    .tip-filter {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .filter-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .filter-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .tip-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-    }
-
-    .tip-card.today-tip {
-      border: 1.5px solid var(--accent);
-      background: #fffdfb;
-    }
-
-    .tip-cat {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .tip-title { font-size: 14.5px; font-weight: 800; margin: 0 0 5px; }
-    .tip-body { font-size: 12.5px; color: #374151; line-height: 1.5; margin: 0 0 10px; }
-
-    .tip-actions { display: flex; gap: 8px; }
-
-    .tip-btn {
-      flex: 1;
-      padding: 7px 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .tip-btn.done { background: var(--primary-light); border-color: #86efac; color: var(--primary-dark); }
-    .tip-btn.fav { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-
-    /* Tab Đi chợ */
-    .shop-summary {
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border: 1px solid #fde68a;
-      border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-around;
-      text-align: center;
-    }
-
-    .shop-summary strong { display: block; font-size: 18px; color: #92400e; }
-    .shop-summary span { font-size: 11px; color: #78350f; }
-
-    .shop-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .shop-item input { width: 18px; height: 18px; accent-color: var(--primary); }
-    .shop-item.checked span { text-decoration: line-through; color: var(--muted); }
-
-    /* Bottom Navigation 5 Tab */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
-      z-index: 30;
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      padding: 3px 0;
-    }
-
-    .nav-btn .ico { font-size: 18px; line-height: 1.1; }
-    .nav-btn.active { color: var(--primary); }
-
-    /* Bottom Sheet Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      justify-content: center;
-      align-items: flex-end;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .sheet {
-      width: 100%;
-      max-width: 440px;
-      max-height: 85vh;
-      background: #fff;
-      border-radius: 20px 20px 0 0;
-      padding: 14px 16px 24px;
-      overflow-y: auto;
-      animation: slideUp 0.2s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .sheet-handle { width: 40px; height: 4px; background: #d1d5db; border-radius: 999px; margin: 0 auto 12px; }
-    .sheet h3 { margin: 0 0 6px; font-size: 16.5px; }
-
-    .sheet-block {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 9px;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    .sheet-block h4 { margin: 0 0 4px; font-size: 13px; color: var(--primary-dark); }
-
-    .btn-close {
-      width: 100%;
-      margin-top: 14px;
-      padding: 11px;
-      border: none;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="header-top">
-        <div>
-          <h1 class="app-title">Thực Đơn Gia Đình Pro</h1>
-          <div class="today-subtitle" id="todaySubtitle">Đang tải ngày thực tế...</div>
-        </div>
-        <div class="season-badge" id="seasonBadge">Mùa Đông</div>
-      </div>
-
-      <div class="month-bar">
-        <button class="month-btn" onclick="changeMonth(-1)">◀</button>
-        <div class="month-label" id="monthLabel">Tháng 12/2026</div>
-        <button class="month-btn" onclick="changeMonth(1)">▶</button>
-      </div>
-
-      <div class="week-bar">
-        <div class="week-pills" id="weekPills"></div>
-        <button class="btn-shuffle" onclick="shuffleWeek()">↻ Đổi vị</button>
-      </div>
-    </header>
-
-    <div class="day-strip" id="dayStrip"></div>
-
-    <main class="content">
-      <section id="tab-menu"></section>
-      <section id="tab-nutrition" class="hidden"></section>
-      <section id="tab-weekly" class="hidden"></section>
-      <section id="tab-tips" class="hidden"></section>
-      <section id="tab-shopping" class="hidden"></section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="menu" onclick="switchTab('menu')">
-        <span class="ico">🍽️</span><span>Thực đơn</span>
-      </button>
-      <button class="nav-btn" data-tab="nutrition" onclick="switchTab('nutrition')">
-        <span class="ico">📊</span><span>Dinh dưỡng</span>
-      </button>
-      <button class="nav-btn" data-tab="weekly" onclick="switchTab('weekly')">
-        <span class="ico">📅</span><span>Lịch tuần</span>
-      </button>
-      <button class="nav-btn" data-tab="tips" onclick="switchTab('tips')">
-        <span class="ico">💡</span><span>Kiến thức</span>
-      </button>
-      <button class="nav-btn" data-tab="shopping" onclick="switchTab('shopping')">
-        <span class="ico">🛒</span><span>Đi chợ</span>
-      </button>
-    </nav>
-  </div>
-
-  <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
-    <div class="sheet" onclick="event.stopPropagation()">
-      <div class="sheet-handle"></div>
-      <div id="modalBody"></div>
-      <button class="btn-close" onclick="closeModal()">Đóng</button>
-    </div>
-  </div>
-
-  <script>
-    // ======= HẰNG SỐ GIA ĐÌNH =======
-    const DAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
-    const DAY_FULL = ["Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"];
-    // Bố ăn tối vào T4 (2), T5 (3), T7 (5), CN (6)
-    const DAD_DINNER_DAYS = [2, 3, 5, 6];
-
-    const WEEK_THEMES = [
-      "Cá & Hải sản",
-      "Thịt lợn & Bò",
-      "Gà & Đổi vị",
-      "Cân bằng mùa vụ"
-    ];
-
-    const KIDS = [
-      { id: "huyanh", name: "Huy Anh (Anh)", sub: "12 tuổi • 27kg • Sáng & Tối ở nhà", target: { kcal: 1200, pro: 42, ca: 1100, zn: 8.0, vitd: 500 } },
-      { id: "anphu", name: "An Phú (Em)", sub: "9 tuổi • 18kg • Sáng & Tối ở nhà", target: { kcal: 950, pro: 32, ca: 950, zn: 6.0, vitd: 450 } }
-    ];
-
-    // ======= DANH MỤC SỮA (CHỌN RIÊNG CHO HUY ANH & AN PHÚ) =======
-    const MILK_CATALOG = [
-      { id: "soy", name: "Sữa đậu nành", unit: "hộp 200ml", ml: 200, kcal: 120, pro: 6.5, ca: 180, zn: 0.5, vitd: 40 },
-      { id: "vnm_straw", name: "Vinamilk hương dâu", unit: "hộp 180ml", ml: 180, kcal: 145, pro: 5.4, ca: 210, zn: 0.7, vitd: 90 },
-      { id: "th_chumiu", name: "TH Chu Miu", unit: "hộp 180ml", ml: 180, kcal: 138, pro: 5.6, ca: 220, zn: 0.8, vitd: 95 },
-      { id: "fresh_no_sugar", name: "Sữa tươi không đường", unit: "hộp 180ml", ml: 180, kcal: 115, pro: 5.8, ca: 220, zn: 0.7, vitd: 80 },
-      { id: "yogurt_drink", name: "Sữa chua uống", unit: "chai 100ml", ml: 100, kcal: 78, pro: 2.0, ca: 95, zn: 0.3, vitd: 45 },
-      { id: "walnut_milk", name: "Sữa hạt óc chó", unit: "hộp 180ml", ml: 180, kcal: 110, pro: 3.2, ca: 140, zn: 0.6, vitd: 60 }
-    ];
-
-    // ======= KHO BỮA SÁNG (THIÊN VỀ TRỨNG GÀ 1-2 QUẢ/BÉ) =======
-    const BREAKFAST_POOL = [
-      {
-        id: "b1", name: "Bánh mì trứng ốp la phô mai", group: "egg_dairy", eggs: 1, seasons: ["all"],
-        desc: "Trứng gà ốp la lòng đào, phô mai lát, dưa leo, bánh mì nguyên cám.",
-        nut: { kcal: 310, pro: 13, ca: 180, zn: 1.4, vitd: 75 },
-        ingredients: [
-          { item: "Trứng gà ta", qty: 3, unit: "quả" },
-          { item: "Bánh mì nguyên cám", qty: 3, unit: "ổ" },
-          { item: "Phô mai lát", qty: 3, unit: "lát" }
-        ],
-        pairing: "Lòng đỏ trứng giàu Vitamin D giúp hấp thu Canxi từ phô mai hiệu quả hơn.",
-        order: "1. Dưa leo → 2. Trứng ốp la + phô mai → 3. Bánh mì.",
-        steps: "Áp chảo trứng lửa nhỏ để giữ choline. Kẹp phô mai khi trứng còn nóng."
-      },
-      {
-        id: "b2", name: "Phở gà ta kèm trứng chần", group: "poultry", eggs: 1, seasons: ["dong", "xuan", "thu"],
-        desc: "Phở gà xé nước dùng xương hầm nóng hổi, thêm 1 quả trứng chần.",
-        nut: { kcal: 340, pro: 17, ca: 130, zn: 1.9, vitd: 65 },
-        ingredients: [
-          { item: "Thịt gà ta", qty: 180, unit: "g" },
-          { item: "Trứng gà ta", qty: 3, unit: "quả" },
-          { item: "Bánh phở tươi", qty: 350, unit: "g" }
-        ],
-        pairing: "Đạm gà kết hợp trứng chần cung cấp axit amin đầy đủ cho khung xương buổi sáng.",
-        order: "1. Thịt gà & trứng chần → 2. Bánh phở → 3. Nước dùng ấm.",
-        steps: "Chần trứng trong nước dùng sôi lăn tăn 3 phút cho lòng đỏ dẻo mềm."
-      },
-      {
-        id: "b3", name: "Cháo trứng gà thịt lợn bằm đậu xanh", group: "pork", eggs: 1, seasons: ["dong", "xuan"],
-        desc: "Cháo gạo tẻ đậu xanh nóng hổi đánh tan trứng gà và thịt nạc vai.",
-        nut: { kcal: 300, pro: 14, ca: 120, zn: 1.7, vitd: 68 },
-        ingredients: [
-          { item: "Trứng gà ta", qty: 3, unit: "quả" },
-          { item: "Thịt nạc vai bằm", qty: 130, unit: "g" },
-          { item: "Gạo + đậu xanh", qty: 150, unit: "g" }
-        ],
-        pairing: "Đậu xanh giàu magie giúp khoáng hóa xương tốt hơn khi đi cùng vitamin D từ trứng.",
-        order: "1. Ăn cháo khi ấm → 2. Uống sữa sau 20 phút.",
-        steps: "Ninh nhừ cháo với thịt bằm, tắt bếp mới đập trứng khuấy nhanh."
-      },
-      {
-        id: "b4", name: "Cơm nắm rong biển trứng cuộn cá hồi", group: "seafood", eggs: 1, seasons: ["he", "thu", "xuan"],
-        desc: "Cơm dẻo cuộn rong biển, trứng chiên mỏng và cá hồi xé.",
-        nut: { kcal: 335, pro: 16, ca: 165, zn: 1.6, vitd: 105 },
-        ingredients: [
-          { item: "Trứng gà ta", qty: 3, unit: "quả" },
-          { item: "Rong biển cuộn", qty: 3, unit: "lá" },
-          { item: "Cá hồi xé", qty: 90, unit: "g" }
-        ],
-        pairing: "Rong biển + cá hồi + trứng giúp nạp đồng thời I-ốt, Omega-3 và Vitamin D.",
-        order: "1. Trứng & cá hồi → 2. Cơm rong biển.",
-        steps: "Tráng trứng mỏng cắt sợi, cuộn chặt cùng cơm ấm và cá hồi."
-      },
-      {
-        id: "b5", name: "Nui xào trứng gà & tôm tươi", group: "seafood", eggs: 1, seasons: ["all"],
-        desc: "Nui rau củ xào tôm bóc nõn, trứng bác và bông cải xanh.",
-        nut: { kcal: 330, pro: 16, ca: 170, zn: 2.0, vitd: 72 },
-        ingredients: [
-          { item: "Trứng gà ta", qty: 3, unit: "quả" },
-          { item: "Tôm tươi bóc nõn", qty: 150, unit: "g" },
-          { item: "Nui rau củ", qty: 200, unit: "g" }
-        ],
-        pairing: "Tôm giàu canxi, kết hợp vitamin K trong bông cải xanh dẫn canxi vào xương.",
-        order: "1. Bông cải xanh → 2. Tôm & trứng → 3. Nui.",
-        steps: "Xào nhanh tôm với tỏi, cho trứng đảo tơi rồi trộn đều nui đã luộc."
-      },
-      {
-        id: "b6", name: "Trứng luộc lòng đào & khoai lang mật", group: "egg_light", eggs: 2, seasons: ["dong", "he", "thu"],
-        desc: "2 quả trứng luộc lòng đào và khoai lang mật hấp ngọt tự nhiên.",
-        nut: { kcal: 295, pro: 14, ca: 115, zn: 1.5, vitd: 96 },
-        ingredients: [
-          { item: "Trứng gà ta", qty: 5, unit: "quả" },
-          { item: "Khoai lang mật", qty: 400, unit: "g" }
-        ],
-        pairing: "Tinh bột chậm từ khoai lang giúp giữ đường huyết ổn định suốt buổi sáng.",
-        order: "1. Trứng luộc trước → 2. Khoai lang mật.",
-        steps: "Luộc trứng 6 phút 30 giây từ lúc sôi rồi ngâm nước lạnh ngay."
-      },
-      {
-        id: "b7", name: "Pancake chuối yến mạch trứng gà", group: "egg_dairy", eggs: 1, seasons: ["all"],
-        desc: "Bánh pancake mềm thơm từ chuối chín, yến mạch và trứng gà.",
-        nut: { kcal: 305, pro: 11, ca: 110, zn: 1.3, vitd: 62 },
-        ingredients: [
-          { item: "Trứng gà ta", qty: 3, unit: "quả" },
-          { item: "Yến mạch cán dẹt", qty: 150, unit: "g" },
-          { item: "Chuối chín", qty: 3, unit: "quả" }
-        ],
-        pairing: "Kali từ chuối giúp giảm thất thoát canxi qua nước tiểu.",
-        order: "1. Ăn pancake ấm → 2. Bổ sung sữa sau.",
-        steps: "Xay nhuyễn chuối, yến mạch, trứng rồi áp chảo chống dính lửa nhỏ."
-      }
-    ];
-
-    // ======= KHO BỮA TỐI (KHÔNG DÙNG TRỨNG GÀ - eggs: 0, PHONG PHÚ THỊT LỢN) =======
-    const DINNER_POOL = [
-      {
-        id: "d1", name: "Thịt nạc rang cháy cạnh & canh rau ngót thịt bằm", group: "pork", eggs: 0, seasons: ["all"],
-        desc: "Thịt lợn nạc vai rang xém thơm, hành lá, ăn cùng canh rau ngót thanh mát.",
-        nut: { kcal: 440, pro: 25, ca: 210, zn: 3.1, vitd: 45 },
-        ingredients: [
-          { item: "Thịt lợn nạc vai", qty: 260, unit: "g", perDad: 120 },
-          { item: "Rau ngót", qty: 1, unit: "mớ", perDad: 0.5 }
-        ],
-        pairing: "Rau ngót giàu Vitamin C & Canxi thực vật cân bằng hoàn hảo với đạm thịt lợn.",
-        order: "1. Canh rau ngót → 2. Thịt nạc rang → 3. Cơm.",
-        steps: "Thái thịt mỏng, rang xém cạnh rồi nêm nước mắm ngon và hành lá."
-      },
-      {
-        id: "d2", name: "Sườn xào chua ngọt & canh mồng tơi thịt bằm", group: "pork", eggs: 0, seasons: ["all"],
-        desc: "Sườn non mềm thấm sốt chua ngọt dễ ăn, canh mồng tơi trơn mát.",
-        nut: { kcal: 495, pro: 24, ca: 195, zn: 3.4, vitd: 50 },
-        ingredients: [
-          { item: "Sườn non heo", qty: 300, unit: "g", perDad: 140 },
-          { item: "Rau mồng tơi", qty: 1, unit: "mớ", perDad: 0.5 },
-          { item: "Thịt bằm nấu canh", qty: 80, unit: "g", perDad: 40 }
-        ],
-        pairing: "Sườn non giàu phốt pho và kẽm; rau mồng tơi bổ sung chất xơ hòa tan dễ tiêu.",
-        order: "1. Canh mồng tơi → 2. Sườn xào chua ngọt → 3. Cơm.",
-        steps: "Chần sườn qua nước sôi, rim mềm rồi đảo sốt chua ngọt từ cà chua/giấm."
-      },
-      {
-        id: "d3", name: "Thịt bằm sốt cà chua đậu hũ & cải thìa luộc", group: "pork", eggs: 0, seasons: ["he", "xuan", "thu"],
-        desc: "Thịt lợn bằm sốt cà chua đỏ au cùng đậu hũ non mềm mịn.",
-        nut: { kcal: 430, pro: 23, ca: 265, zn: 2.8, vitd: 40 },
-        ingredients: [
-          { item: "Thịt lợn nạc bằm", qty: 240, unit: "g", perDad: 100 },
-          { item: "Đậu hũ non", qty: 2, unit: "bìa", perDad: 1 },
-          { item: "Cải thìa", qty: 300, unit: "g", perDad: 120 }
-        ],
-        pairing: "Đậu hũ non & cải thìa là nguồn canxi cực tốt cho cả hai bé.",
-        order: "1. Cải thìa luộc → 2. Thịt bằm sốt đậu hũ → 3. Cơm.",
-        steps: "Phi hành, xào cà chua mềm rồi cho thịt bằm và đậu hũ vào om 5 phút."
-      },
-      {
-        id: "d4", name: "Sườn non hầm củ quả (cà rốt, khoai tây)", group: "pork", eggs: 0, seasons: ["dong", "thu", "xuan"],
-        desc: "Nồi canh sườn hầm nóng hổi, ngọt dịu từ cà rốt và khoai tây.",
-        nut: { kcal: 480, pro: 23, ca: 185, zn: 3.3, vitd: 48 },
-        ingredients: [
-          { item: "Sườn non heo", qty: 320, unit: "g", perDad: 150 },
-          { item: "Cà rốt + khoai tây", qty: 300, unit: "g", perDad: 120 }
-        ],
-        pairing: "Món hầm ấm bụng mùa lạnh giúp bé hấp thu tốt hơn mà không bị đầy hơi.",
-        order: "1. Củ quả hầm → 2. Sườn non → 3. Cơm.",
-        steps: "Hầm sườn nhỏ lửa 30 phút rồi thả cà rốt, khoai tây nấu thêm 12 phút."
-      },
-      {
-        id: "d5", name: "Cá hồi áp chảo & canh cải thìa tôm khô", group: "seafood", eggs: 0, seasons: ["all"],
-        desc: "Cá hồi giàu Omega-3 & Vitamin D, canh cải thìa ngọt thanh.",
-        nut: { kcal: 460, pro: 26, ca: 270, zn: 2.9, vitd: 260 },
-        ingredients: [
-          { item: "Cá hồi phi lê", qty: 180, unit: "g", perDad: 100 },
-          { item: "Cải thìa", qty: 300, unit: "g", perDad: 120 }
-        ],
-        pairing: "Vitamin D3 tự nhiên trong cá hồi hỗ trợ xương dài ra trong giấc ngủ đêm.",
-        order: "1. Canh cải thìa → 2. Cá hồi áp chảo → 3. Cơm.",
-        steps: "Áp chảo cá hồi mỗi mặt 2.5 phút lửa vừa với chút bơ tỏi."
-      },
-      {
-        id: "d6", name: "Thịt bò xào bông cải xanh & canh bí đỏ", group: "beef", eggs: 0, seasons: ["all"],
-        desc: "Bò thăn xào súp lơ xanh giòn ngọt kèm canh bí đỏ ấm bụng.",
-        nut: { kcal: 455, pro: 26, ca: 180, zn: 4.3, vitd: 35 },
-        ingredients: [
-          { item: "Thịt bò thăn", qty: 230, unit: "g", perDad: 110 },
-          { item: "Bông cải xanh", qty: 250, unit: "g", perDad: 100 },
-          { item: "Bí đỏ", qty: 250, unit: "g", perDad: 100 }
-        ],
-        pairing: "Thịt bò là nguồn Kẽm và Sắt hàng đầu giúp Huy Anh & An Phú ăn ngon miệng.",
-        order: "1. Canh bí đỏ → 2. Bông cải xanh & bò xào → 3. Cơm.",
-        steps: "Xào bò lửa lớn thật nhanh để thịt mềm, không bị dai."
-      },
-      {
-        id: "d7", name: "Tôm sú rim tỏi & canh mướp hương thịt bằm", group: "seafood", eggs: 0, seasons: ["he", "xuan"],
-        desc: "Tôm rim đậm đà giàu canxi đi cùng canh mướp hương mát lành.",
-        nut: { kcal: 435, pro: 25, ca: 320, zn: 2.9, vitd: 55 },
-        ingredients: [
-          { item: "Tôm sú tươi", qty: 280, unit: "g", perDad: 120 },
-          { item: "Mướp hương", qty: 2, unit: "quả", perDad: 1 }
-        ],
-        pairing: "Tôm sú cung cấp lượng canxi tự nhiên cao vượt trội cho cả hai bé.",
-        order: "1. Canh mướp hương → 2. Tôm rim → 3. Cơm.",
-        steps: "Rim tôm với ít nước mắm, tỏi băm và một thìa mật ong."
-      },
-      {
-        id: "d8", name: "Gà kho gừng & đậu cô ve luộc chấm vừng", group: "poultry", eggs: 0, seasons: ["dong", "thu"],
-        desc: "Đùi gà lọc xương kho gừng ấm nóng, đậu cô ve giòn ngọt.",
-        nut: { kcal: 470, pro: 27, ca: 165, zn: 2.8, vitd: 40 },
-        ingredients: [
-          { item: "Thịt đùi gà", qty: 300, unit: "g", perDad: 140 },
-          { item: "Đậu cô ve", qty: 250, unit: "g", perDad: 100 }
-        ],
-        pairing: "Gừng ấm giúp tăng lưu thông máu và hỗ trợ tiêu hóa tốt vào buổi tối.",
-        order: "1. Đậu cô ve luộc → 2. Gà kho gừng → 3. Cơm.",
-        steps: "Kho gà lửa nhỏ 15 phút với gừng thái chỉ cho thấm mềm."
-      },
-      {
-        id: "d9", name: "Chả cá thu sốt cà & canh rau cải nấu gừng", group: "seafood", eggs: 0, seasons: ["dong", "he", "thu"],
-        desc: "Chả cá thu dai ngọt sốt cà chua chín, canh cải nấu gừng.",
-        nut: { kcal: 445, pro: 26, ca: 245, zn: 2.6, vitd: 140 },
-        ingredients: [
-          { item: "Chả cá thu", qty: 240, unit: "g", perDad: 110 },
-          { item: "Cải xanh", qty: 1, unit: "mớ", perDad: 0.5 }
-        ],
-        pairing: "Cá thu giàu Vitamin D và Omega-3 giúp phát triển chiều cao bền vững.",
-        order: "1. Canh cải gừng → 2. Chả cá thu → 3. Cơm.",
-        steps: "Áp chảo sơ chả cá rồi đảo trong sốt cà chua khoảng 5 phút."
-      }
-    ];
-
-    // ======= KHO KIẾN THỨC DINH DƯỠNG =======
-    const TIPS_POOL = [
-      { id: "t1", cat: "Thứ tự ăn", title: "Quy tắc Rau → Đạm → Tinh bột", body: "Cho Huy Anh & An Phú ăn rau và canh trước, sau đó đến thịt/cá/trứng, cuối cùng mới ăn cơm. Cách này giúp ổn định đường huyết, tránh tích mỡ thừa và tối ưu hormone tăng trưởng." },
-      { id: "t2", cat: "Protein", title: "Trứng gà buổi sáng là đạm vàng", body: "Protein và Choline trong lòng đỏ trứng gà có độ hấp thu gần như cao nhất. Duy trì 1–2 quả vào bữa sáng giúp trẻ no lâu, tập trung học tập tốt hơn." },
-      { id: "t3", cat: "Tinh bột chậm", title: "Ưu tiên khoai lang, yến mạch buổi sáng", body: "Tinh bột hấp thu chậm giải phóng năng lượng đều đặn, không gây tăng vọt insulin đột ngột như bánh ngọt hay nước ngọt." },
-      { id: "t4", cat: "Nước & Điện giải", title: "Đừng đợi khát mới uống nước", body: "Trẻ vận động nhiều cần uống từng ngụm nước lọc rải rác trong ngày. Tránh uống quá nhiều nước ngay sát bữa ăn vì dễ làm loãng dịch vị tiêu hóa." },
-      { id: "t5", cat: "Chất xơ", title: "Rau xanh đậm giàu Vitamin K", body: "Bông cải xanh, cải thìa, rau ngót không chỉ cung cấp chất xơ chống táo bón mà còn giàu Vitamin K giúp dẫn Canxi gắn chặt vào xương." },
-      { id: "t6", cat: "Sữa & Giấc ngủ", title: "Giờ vàng uống sữa buổi tối", body: "Nên uống sữa ấm trước khi đi ngủ khoảng 1 tiếng (không sát giờ ngủ). Kết hợp ngủ trước 22h để tuyến yên tiết hormone tăng trưởng GH tốt nhất." },
-      { id: "t7", cat: "Kẽm & Vị giác", title: "Vì sao thịt bò và sườn giúp ăn ngon?", body: "Kẽm tham gia tái tạo nụ vị giác. Trẻ nhẹ cân thường dễ thiếu kẽm, nên xen kẽ thịt bò, sườn heo, tôm tươi đều đặn trong tuần." }
-    ];
-
-    // ======= MÙA / THỜI TIẾT MIỀN BẮC =======
-    function getSeasonInfo(month1to12) {
-      if ([12, 1, 2].includes(month1to12)) return { key: "dong", label: "❄️ Mùa Đông" };
-      if ([3, 4].includes(month1to12)) return { key: "xuan", label: "🌸 Mùa Xuân" };
-      if ([5, 6, 7, 8].includes(month1to12)) return { key: "he", label: "☀️ Mùa Hè" };
-      return { key: "thu", label: "🍂 Mùa Thu" };
-    }
-
-    // ======= TRẠNG THÁI & LƯU TRỮ YYYY_MM_wW_dD =======
-    const STORAGE_KEY = "family_meal_pro_v5";
-
-    function getRealToday() {
-      const now = new Date();
-      const jsDay = now.getDay();
-      return {
-        year: now.getFullYear(),
-        month: now.getMonth() + 1,
-        week: Math.min(3, Math.floor((now.getDate() - 1) / 7)),
-        day: jsDay === 0 ? 6 : jsDay - 1,
-        dateStr: now.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })
-      };
-    }
-
-    const TODAY = getRealToday();
-    let state = loadState();
-    let tipFilter = "all";
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return {
-        year: TODAY.year,
-        month: TODAY.month,
-        week: TODAY.week,
-        day: TODAY.day,
-        activeTab: "menu",
-        selections: {},     // { "2026_m12_w0_d0": { b: "b1", d: "d1" } }
-        milkLogs: {},       // { "2026_m12_w0_d0": { huyanh: { fresh_no_sugar: 2 }, anphu: { th_chumiu: 2 } } }
-        checkedItems: {},
-        tipsRead: {},
-        tipsFav: {},
-        shuffleSeed: 0
-      };
-    }
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    function makeKey(y, m, w, d) {
-      return `${y}_m${String(m).padStart(2, "0")}_w${w}_d${d}`;
-    }
-
-    function getCurrentKey() {
-      return makeKey(state.year, state.month, state.week, state.day);
-    }
-
-    function getMilkForDay(key, kidId) {
-      if (!state.milkLogs[key]) state.milkLogs[key] = {};
-      if (!state.milkLogs[key][kidId]) {
-        // Mặc định ban đầu: Huy Anh 1 sữa tươi + 1 sữa đậu nành, An Phú 1 TH Chu Miu + 1 Vinamilk dâu
-        state.milkLogs[key][kidId] = kidId === "huyanh"
-          ? { fresh_no_sugar: 1, soy: 1 }
-          : { th_chumiu: 1, vnm_straw: 1 };
-      }
-      return state.milkLogs[key][kidId];
-    }
-
-    // ======= THUẬT TOÁN AI GỢI Ý #1 - #4 KÈM LÝ DO =======
-    function seededShuffle(arr, seed) {
-      const list = [...arr];
-      let s = seed + 31;
-      for (let i = list.length - 1; i > 0; i--) {
-        s = (s * 9301 + 49297) % 233280;
-        const j = Math.floor((s / 233280) * (i + 1));
-        [list[i], list[j]] = [list[j], list[i]];
-      }
-      return list;
-    }
-
-    function getRecentGroups(type, count) {
-      const groups = [];
-      const ids = [];
-      for (let i = 1; i <= count; i++) {
-        let d = state.day - i;
-        let w = state.week;
-        if (d < 0) {
-          d = 7 + d;
-          w = Math.max(0, w - 1);
-        }
-        const sel = state.selections[makeKey(state.year, state.month, w, d)];
-        if (sel && sel[type]) {
-          const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL;
-          const found = pool.find(x => x.id === sel[type]);
-          if (found) {
-            groups.push(found.group);
-            ids.push(found.id);
-          }
-        }
-      }
-      return { groups, ids };
-    }
-
-    function getAIRecommendations(type) {
-      const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL;
-      const season = getSeasonInfo(state.month).key;
-      const recent = getRecentGroups(type, 3);
-      const todaySel = state.selections[getCurrentKey()] || {};
-      const todayBreakfast = BREAKFAST_POOL.find(x => x.id === todaySel.b);
-
-      const seed = state.year * 1000 + state.month * 97 + (state.week + 1) * 31 + (state.day + 1) * 13 + state.shuffleSeed;
-      const candidates = seededShuffle(pool, seed);
-
-      const scored = candidates.map(item => {
-        let score = 50;
-        const reasons = [];
-
-        if (recent.ids.includes(item.id)) {
-          score -= 38;
-          reasons.push("Trùng món 2–3 ngày gần đây");
-        } else if (recent.groups.includes(item.group)) {
-          score -= 14;
-          reasons.push("Trùng nhóm đạm gần đây");
-        } else if (recent.ids.length > 0) {
-          score += 16;
-          reasons.push("Đổi vị khác 2–3 ngày trước");
-        }
-
-        if (item.seasons.includes("all") || item.seasons.includes(season)) {
-          score += 8;
-          if (item.seasons.includes(season)) reasons.push("Hợp thời tiết " + getSeasonInfo(state.month).label.replace(/^.+\s/, ""));
-        }
-
-        if (type === "d" && todayBreakfast) {
-          if (item.group !== todayBreakfast.group) {
-            score += 12;
-            reasons.push("Cân đối đạm khác bữa sáng");
-          }
-          if (item.group === "pork") {
-            score += 6;
-            reasons.push("Món thịt lợn dễ ăn, hợp khẩu vị");
-          }
-        }
-
-        if (type === "b" && item.eggs >= 1) {
-          score += 6;
-          reasons.push(`Ưu tiên ${item.eggs} quả trứng/bé sáng`);
-        }
-
-        return {
-          ...item,
-          score,
-          aiReason: reasons[0] || "Cân bằng dinh dưỡng phát triển chiều cao"
-        };
-      });
-
-      scored.sort((a, b) => b.score - a.score);
-      return scored.slice(0, 4);
-    }
-
-    // ======= TÍNH TOÁN DINH DƯỠNG (MÓN ĂN + SỮA RIÊNG TỪNG BÉ) =======
-    function calcKidNutrition(kidId) {
-      const key = getCurrentKey();
-      const sel = state.selections[key] || {};
-      const b = BREAKFAST_POOL.find(x => x.id === sel.b);
-      const dn = DINNER_POOL.find(x => x.id === sel.d);
-
-      const scale = kidId === "huyanh" ? 1.15 : 0.92;
-      let kcal = Math.round(((b?.nut.kcal || 0) + (dn?.nut.kcal || 0)) * scale);
-      let pro = Math.round(((b?.nut.pro || 0) + (dn?.nut.pro || 0)) * scale);
-      let ca = Math.round(((b?.nut.ca || 0) + (dn?.nut.ca || 0)) * scale);
-      let zn = ((b?.nut.zn || 0) + (dn?.nut.zn || 0)) * scale;
-      let vitd = Math.round(((b?.nut.vitd || 0) + (dn?.nut.vitd || 0)) * scale);
-
-      const milkLog = getMilkForDay(key, kidId);
-      let milkMl = 0;
-      MILK_CATALOG.forEach(m => {
-        const qty = milkLog[m.id] || 0;
-        if (qty > 0) {
-          milkMl += m.ml * qty;
-          kcal += m.kcal * qty;
-          pro += m.pro * qty;
-          ca += m.ca * qty;
-          zn += m.zn * qty;
-          vitd += m.vitd * qty;
-        }
-      });
-
-      return {
-        kcal: Math.round(kcal),
-        pro: Math.round(pro),
-        ca: Math.round(ca),
-        zn: Number(zn.toFixed(1)),
-        vitd: Math.round(vitd),
-        milkMl,
-        eggs: (b?.eggs || 0) + (dn?.eggs || 0)
-      };
-    }
-
-    // ======= TƯƠNG TÁC =======
-    function changeMonth(delta) {
-      state.month += delta;
-      if (state.month < 1) { state.month = 12; state.year -= 1; }
-      if (state.month > 12) { state.month = 1; state.year += 1; }
-      saveState();
-      renderAll();
-    }
-
-    function selectWeek(w) { state.week = w; saveState(); renderAll(); }
-    function selectDay(d) { state.day = d; saveState(); renderAll(); }
-    function shuffleWeek() { state.shuffleSeed += 1; saveState(); renderAll(); }
-
-    function switchTab(tab) {
-      state.activeTab = tab;
-      saveState();
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
-      });
-      ["menu", "nutrition", "weekly", "tips", "shopping"].forEach(id => {
-        document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== tab);
-      });
-      renderAll();
-    }
-
-    function chooseMeal(type, id) {
-      const k = getCurrentKey();
-      if (!state.selections[k]) state.selections[k] = {};
-      state.selections[k][type] = id;
-      saveState();
-
-      // Chốt xong cả Sáng + Tối hôm nay -> tự chuyển sang Ngày mai
-      if (type === "d" && state.selections[k].b && state.selections[k].d && state.day < 6) {
-        const nextDay = state.day + 1;
-        renderAll();
-        setTimeout(() => {
-          state.day = nextDay;
-          saveState();
-          renderAll();
-        }, 650);
-        return;
-      }
-      renderAll();
-    }
-
-    function updateMilk(kidId, milkId, delta) {
-      const key = getCurrentKey();
-      const log = getMilkForDay(key, kidId);
-      const next = Math.max(0, (log[milkId] || 0) + delta);
-      log[milkId] = next;
-      saveState();
-      renderNutrition();
-      renderShopping();
-    }
-
-    function toggleTip(type, tipId) {
-      if (type === "read") state.tipsRead[tipId] = !state.tipsRead[tipId];
-      if (type === "fav") state.tipsFav[tipId] = !state.tipsFav[tipId];
-      saveState();
-      renderTips();
-    }
-
-    function setTipFilter(f) { tipFilter = f; renderTips(); }
-
-    function toggleCheck(key) {
-      state.checkedItems[key] = !state.checkedItems[key];
-      saveState();
-      renderShopping();
-    }
-
-    function openDetail(type, id) {
-      const pool = type === "b" ? BREAKFAST_POOL : DINNER_POOL;
-      const item = pool.find(x => x.id === id);
-      if (!item) return;
-      const dadHome = DAD_DINNER_DAYS.includes(state.day);
-      const ingHtml = item.ingredients.map(i => {
-        const qty = type === "d" && dadHome && i.perDad ? i.qty + i.perDad : i.qty;
-        return `<li><strong>${i.item}:</strong> ${qty} ${i.unit}</li>`;
-      }).join("");
-
-      document.getElementById("modalBody").innerHTML = `
-        <h3>${item.name}</h3>
-        <div class="card-badges">
-          ${item.eggs > 0 ? `<span class="badge badge-egg">🥚 ${item.eggs} quả/bé</span>` : `<span class="badge badge-noegg">Không trứng</span>`}
-          ${item.group === "pork" ? `<span class="badge badge-pork">Thịt lợn</span>` : ""}
-        </div>
-        <div class="sheet-block">
-          <h4>📦 Nguyên liệu (${type === "d" ? (dadHome ? "Bố + Mẹ + 2 Bé" : "Mẹ + 2 Bé") : "Mẹ + 2 Bé"})</h4>
-          <ul style="margin:6px 0 0;padding-left:18px;">${ingHtml}</ul>
-        </div>
-        <div class="sheet-block">
-          <h4>🧬 Kết hợp dinh dưỡng</h4>
-          <div>${item.pairing}</div>
-        </div>
-        <div class="sheet-block">
-          <h4>🥢 Thứ tự ăn chuẩn</h4>
-          <div>${item.order}</div>
-        </div>
-        <div class="sheet-block">
-          <h4>👩‍🍳 Hướng dẫn nấu nhanh</h4>
-          <div>${item.steps}</div>
-        </div>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function closeModal() { document.getElementById("detailModal").classList.remove("open"); }
-
-    // ======= RENDER GIAO DIỆN =======
-    function renderHeaderAndDays() {
-      document.getElementById("todaySubtitle").textContent = `Hôm nay: ${TODAY.dateStr}`;
-      document.getElementById("seasonBadge").textContent = getSeasonInfo(state.month).label;
-      document.getElementById("monthLabel").textContent = `Tháng ${String(state.month).padStart(2, "0")}/${state.year}`;
-
-      document.getElementById("weekPills").innerHTML = WEEK_THEMES.map((t, idx) => `
-        <button class="week-pill ${state.week === idx ? "active" : ""}" onclick="selectWeek(${idx})">Tuần ${idx + 1}</button>
-      `).join("");
-
-      document.getElementById("dayStrip").innerHTML = DAYS.map((name, idx) => {
-        const sel = state.selections[makeKey(state.year, state.month, state.week, idx)] || {};
-        const status = sel.b && sel.d ? "✓ Đủ" : sel.b ? "Sáng" : "•";
-        const isToday = state.year === TODAY.year && state.month === TODAY.month && state.week === TODAY.week && idx === TODAY.day;
-        return `
-          <div class="day-pill ${state.day === idx ? "active" : ""} ${isToday ? "today" : ""}" onclick="selectDay(${idx})">
-            <div class="d-name">${name}${isToday ? "*" : ""}</div>
-            <div class="d-status">${status}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderMealCard(item, type, rank, isSelected) {
-      return `
-        <div class="meal-card ${rank === 1 ? "rank-1" : ""} ${isSelected ? "selected" : ""}">
-          <div class="card-badges">
-            ${rank === 1 ? `<span class="badge badge-rank1">⭐ ƯU TIÊN #1</span>` : `<span class="badge badge-rank">Gợi ý #${rank}</span>`}
-            ${isSelected ? `<span class="badge badge-selected">✓ ĐÃ CHỌN</span>` : ""}
-            ${item.eggs > 0 ? `<span class="badge badge-egg">🥚 ${item.eggs} quả/bé</span>` : `<span class="badge badge-noegg">Không trứng</span>`}
-            ${item.group === "pork" ? `<span class="badge badge-pork">Thịt lợn</span>` : ""}
-          </div>
-          <div class="ai-reason">🤖 <strong>AI:</strong> ${item.aiReason}</div>
-          <h4 class="meal-name">${item.name}</h4>
-          <p class="meal-desc">${item.desc}</p>
-          <div class="meal-meta">
-            <div><strong>${item.nut.kcal}</strong>kcal</div>
-            <div><strong>${item.nut.pro}g</strong>Đạm</div>
-            <div><strong>${item.nut.ca}mg</strong>Canxi</div>
-            <div><strong>${item.nut.vitd}</strong>IU VitD</div>
-          </div>
-          <div class="card-actions">
-            <button class="btn-detail" onclick="openDetail('${type}','${item.id}')">Xem chi tiết</button>
-            <button class="btn-select" onclick="chooseMeal('${type}','${item.id}')">
-              ${isSelected ? "Đã chọn" : "Chọn món này"}
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderMenu() {
-      const sel = state.selections[getCurrentKey()] || {};
-      const dadHome = DAD_DINNER_DAYS.includes(state.day);
-      const bOpts = getAIRecommendations("b");
-      const dOpts = getAIRecommendations("d");
-      const isDone = Boolean(sel.b && sel.d);
-
-      const banner = isDone && state.day < 6
-        ? `<div class="banner success"><span>✅ Đã chốt đủ <strong>${DAY_FULL[state.day]}</strong>! Chuyển sang lên món ngày mai.</span><button onclick="selectDay(${state.day + 1})">Ngày mai →</button></div>`
-        : `<div class="banner"><span>📌 <strong>${DAY_FULL[state.day]} • Tuần ${state.week + 1} (${WEEK_THEMES[state.week]})</strong>: Sáng ưu tiên trứng gà, Tối không dùng trứng.</span></div>`;
-
-      document.getElementById("tab-menu").innerHTML = `
-        ${banner}
-        <div class="section-header">
-          <h3 class="section-title">1. Bữa Sáng (4 gợi ý AI)</h3>
-          <span class="section-chip">Thiên về trứng gà</span>
-        </div>
-        ${bOpts.map((item, i) => renderMealCard(item, "b", i + 1, sel.b === item.id)).join("")}
-
-        <div class="section-header">
-          <h3 class="section-title">2. Chiều / Tối (4 gợi ý AI)</h3>
-          <span class="section-chip ${dadHome ? "dad-home" : ""}">${dadHome ? "Bố ăn tối (4 người)" : "Bố vắng (3 người)"}</span>
-        </div>
-        ${!sel.b
-          ? `<div class="locked-box">🔒 Hãy chọn <strong>1 Bữa Sáng</strong> trước để AI mở khóa 4 gợi ý Bữa Tối bù đạm & canxi.</div>`
-          : dOpts.map((item, i) => renderMealCard(item, "d", i + 1, sel.d === item.id)).join("")}
-      `;
-    }
-
-    function renderBar(label, val, target, unit) {
-      const pct = Math.min(100, Math.round((val / target) * 100));
-      const cls = pct >= 90 ? "high" : pct < 50 ? "low" : "";
-      return `
-        <div class="nut-row">
-          <div class="nut-label"><span>${label}</span><strong>${val} / ${target} ${unit} (${pct}%)</strong></div>
-          <div class="progress-track"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>
-        </div>
-      `;
-    }
-
-    function renderNutrition() {
-      const key = getCurrentKey();
-      const html = KIDS.map(kid => {
-        const vals = calcKidNutrition(kid.id);
-        const log = getMilkForDay(key, kid.id);
-        const milkRows = MILK_CATALOG.map(m => `
-          <div class="milk-row">
-            <div class="milk-info">
-              <strong>${m.name}</strong>
-              <small>${m.unit} • ${m.ca}mg Ca • ${m.pro}g Đạm</small>
-            </div>
-            <div class="qty-ctrl">
-              <button class="qty-btn" onclick="updateMilk('${kid.id}','${m.id}',-1)">-</button>
-              <span class="qty-val">${log[m.id] || 0}</span>
-              <button class="qty-btn" onclick="updateMilk('${kid.id}','${m.id}',1)">+</button>
-            </div>
-          </div>
-        `).join("");
-
-        return `
-          <div class="kid-card">
-            <div class="kid-name">${kid.name}</div>
-            <div class="kid-sub">${kid.sub} • 🥚 ${vals.eggs} quả trứng • 🥛 ${vals.milkMl}ml sữa</div>
-            ${renderBar("Năng lượng (Calo)", vals.kcal, kid.target.kcal, "kcal")}
-            ${renderBar("Chất đạm (Protein)", vals.pro, kid.target.pro, "g")}
-            ${renderBar("Canxi", vals.ca, kid.target.ca, "mg")}
-            ${renderBar("Kẽm", vals.zn, kid.target.zn, "mg")}
-            ${renderBar("Vitamin D", vals.vitd, kid.target.vitd, "IU")}
-            <div class="milk-manager">
-              <h4>🥛 Danh mục sữa hôm nay (${kid.name})</h4>
-              ${milkRows}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("tab-nutrition").innerHTML = `
-        <div class="banner"><span>📊 Dinh dưỡng <strong>${DAY_FULL[state.day]}</strong> (Tự cộng dồn từ Thực đơn + Sữa riêng từng bé).</span></div>
-        ${html}
-      `;
-    }
-
-    function renderWeekly() {
-      const rows = DAYS.map((short, idx) => {
-        const sel = state.selections[makeKey(state.year, state.month, state.week, idx)] || {};
-        const b = BREAKFAST_POOL.find(x => x.id === sel.b);
-        const dn = DINNER_POOL.find(x => x.id === sel.d);
-        const dadHome = DAD_DINNER_DAYS.includes(idx);
-        return `
-          <tr class="tt-row" onclick="selectDay(${idx}); switchTab('menu');">
-            <td>${short}<div style="font-size:10px;font-weight:600;color:#6b7280;">${dadHome ? "4ng tối" : "3ng"}</div></td>
-            <td>${b ? b.name : `<span class="tt-empty">Chưa chọn</span>`}</td>
-            <td>${dn ? dn.name : `<span class="tt-empty">Chưa chọn</span>`}</td>
-          </tr>
-        `;
-      }).join("");
-
-      document.getElementById("tab-weekly").innerHTML = `
-        <div class="banner"><span>📅 Thời khóa biểu <strong>Tuần ${state.week + 1} – Tháng ${state.month}/${state.year}</strong>. Chạm vào từng hàng để sửa món.</span></div>
-        <table class="timetable">
-          <thead><tr><th>Thứ</th><th>Bữa Sáng</th><th>Chiều / Tối</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
-    }
-
-    function renderTips() {
-      const todayTipIdx = (state.day + state.week) % TIPS_POOL.length;
-      const list = TIPS_POOL.filter(t => tipFilter === "fav" ? Boolean(state.tipsFav[t.id]) : true);
-
-      document.getElementById("tab-tips").innerHTML = `
-        <div class="tip-filter">
-          <button class="filter-pill ${tipFilter === "all" ? "active" : ""}" onclick="setTipFilter('all')">Tất cả (${TIPS_POOL.length})</button>
-          <button class="filter-pill ${tipFilter === "fav" ? "active" : ""}" onclick="setTipFilter('fav')">⭐ Đã lưu (${Object.values(state.tipsFav).filter(Boolean).length})</button>
-        </div>
-        ${list.length === 0 ? `<div class="locked-box">Chưa có kiến thức nào được lưu yêu thích.</div>` :
-          list.map((t, idx) => {
-            const isToday = tipFilter === "all" && idx === todayTipIdx;
-            const isRead = Boolean(state.tipsRead[t.id]);
-            const isFav = Boolean(state.tipsFav[t.id]);
-            return `
-              <div class="tip-card ${isToday ? "today-tip" : ""}">
-                <span class="tip-cat">${isToday ? "🔥 Hôm nay • " : ""}${t.cat}</span>
-                <h4 class="tip-title">${t.title}</h4>
-                <p class="tip-body">${t.body}</p>
-                <div class="tip-actions">
-                  <button class="tip-btn ${isRead ? "done" : ""}" onclick="toggleTip('read','${t.id}')">${isRead ? "✓ Đã đọc" : "Đánh dấu đã đọc"}</button>
-                  <button class="tip-btn ${isFav ? "fav" : ""}" onclick="toggleTip('fav','${t.id}')">${isFav ? "★ Đã lưu" : "☆ Lưu yêu thích"}</button>
-                </div>
-              </div>
-            `;
-          }).join("")}
-      `;
-    }
-
-    function renderShopping() {
-      const totals = {};
-      let totalEggs = 0, totalMilkMl = 0;
-
-      for (let d = 0; d < 7; d++) {
-        const key = makeKey(state.year, state.month, state.week, d);
-        const sel = state.selections[key] || {};
-        const dadHome = DAD_DINNER_DAYS.includes(d);
-        const b = BREAKFAST_POOL.find(x => x.id === sel.b);
-        const dn = DINNER_POOL.find(x => x.id === sel.d);
-
-        [b, dn].forEach((meal, idx) => {
-          if (!meal) return;
-          const isDinner = idx === 1;
-          meal.ingredients.forEach(ing => {
-            const qty = isDinner && dadHome && ing.perDad ? ing.qty + ing.perDad : ing.qty;
-            const k = `${ing.item}__${ing.unit}`;
-            if (!totals[k]) totals[k] = { item: ing.item, unit: ing.unit, qty: 0 };
-            totals[k].qty += qty;
-            if (ing.item.toLowerCase().includes("trứng")) totalEggs += qty;
-          });
-        });
-
-        KIDS.forEach(kid => {
-          const log = getMilkForDay(key, kid.id);
-          MILK_CATALOG.forEach(m => {
-            const q = log[m.id] || 0;
-            if (q > 0) {
-              totalMilkMl += m.ml * q;
-              const k = `${m.name}__hộp/chai`;
+            const k = `${ing.item}__${ing.unit}`; if (!totals[k]) totals[k] = { item: ing.item, unit: ing.unit, qty: 0 }; totals[k].qty += qty; if (ing.item.toLowerCase().includes("trứng")) totalEggs += qty; }); });  KIDS.forEach(kid => { const log = getMilkForDay(key, kid.id); MILK_CATALOG.forEach(m => { const q = log[m.id] \vert{}\vert{} 0; if (q > 0) { totalMilkMl += m.ml * q; const k = `${m.name}__hộp/chai`;
               if (!totals[k]) totals[k] = { item: m.name, unit: "hộp/chai", qty: 0 };
               totals[k].qty += q;
             }
