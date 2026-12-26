@@ -166,7 +166,7 @@
       border: 1px solid #f7c7a8;
       border-radius: var(--radius);
       padding: 10px 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 12.5px;
       line-height: 1.45;
       color: #7c3a14;
@@ -187,6 +187,28 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .share-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-share {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid #93c5fd;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-share.primary {
+      background: #0068ff;
+      border-color: #0068ff;
+      color: #fff;
     }
 
     .section-header { display: flex; justify-content: space-between; align-items: center; margin: 14px 2px 8px; gap: 6px; }
@@ -343,22 +365,12 @@
     .shop-summary span { font-size: 11px; color: #78350f; }
 
     .day-shop-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px 12px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px 12px; margin-bottom: 10px; box-shadow: var(--shadow);
     }
     .day-shop-card.is-selected-day { border-color: var(--primary); }
 
-    .day-shop-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
+    .day-shop-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
     .day-shop-title { font-size: 13.5px; font-weight: 800; color: var(--primary-dark); }
     .day-shop-meta { font-size: 10.5px; font-weight: 700; color: var(--muted); }
 
@@ -525,7 +537,7 @@
         return { key: "thu", label: "🍂 Mùa Thu" };
       }
 
-      var STORAGE_KEY = "family_meal_pro_v8";
+      var STORAGE_KEY = "family_meal_pro_v9";
 
       function getRealToday() {
         var now = new Date();
@@ -542,7 +554,7 @@
 
       var TODAY = getRealToday();
       var tipFilter = "all";
-      var shopMode = "by_day"; // "by_day" | "cumulative_to_day"
+      var shopMode = "by_day";
 
       function loadState() {
         try {
@@ -668,9 +680,7 @@
         var b = BREAKFAST_POOL.find(function (x) { return x.id === sel.b; });
         var dn = DINNER_POOL.find(function (x) { return x.id === sel.d; });
 
-        var map = {};
-        var eggs = 0;
-        var milkMl = 0;
+        var map = {}, eggs = 0, milkMl = 0;
 
         [b, dn].forEach(function (meal, idx) {
           if (!meal) return;
@@ -696,9 +706,76 @@
           });
         });
 
-        var items = Object.keys(map).map(function (k) { return map[k]; });
-        return { day: d, dadHome: dadHome, hasMeals: Boolean(b || dn), items: items, eggs: eggs, milkMl: milkMl };
+        return { day: d, dadHome: dadHome, items: Object.keys(map).map(function (k) { return map[k]; }), eggs: eggs, milkMl: milkMl };
       }
+
+      function buildZaloShareText(scope) {
+        var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+        var header = "THỰC ĐƠN GIA ĐÌNH (T" + pad(state.month) + "/" + state.year + " • Tuần " + (state.week + 1) + ")";
+
+        if (scope === "day") {
+          var sel = state.selections[getCurrentKey()] || {};
+          var b = BREAKFAST_POOL.find(function (x) { return x.id === sel.b; });
+          var dn = DINNER_POOL.find(function (x) { return x.id === sel.d; });
+          var dadHome = DAD_DINNER_DAYS.indexOf(state.day) >= 0;
+          return header + "\n" +
+            DAY_FULL[state.day] + " (" + (dadHome ? "Bố ăn tối - 4 người" : "Bố vắng - 3 người") + ")\n" +
+            "- Sáng: " + (b ? b.name : "Chưa chọn") + "\n" +
+            "- Tối: " + (dn ? dn.name : "Chưa chọn");
+        }
+
+        if (scope === "shop") {
+          var map = {};
+          for (var d = 0; d <= state.day; d++) {
+            getDayShoppingData(d).items.forEach(function (it) {
+              var k = it.item + "__" + it.unit;
+              if (!map[k]) map[k] = { item: it.item, unit: it.unit, qty: 0 };
+              map[k].qty += it.qty;
+            });
+          }
+          var lines = [header + " • Đi chợ lũy kế T2→" + DAYS[state.day]];
+          Object.keys(map).forEach(function (k) {
+            var it = map[k];
+            lines.push("- " + it.item + ": " + it.qty + " " + it.unit);
+          });
+          return lines.join("\n");
+        }
+
+        var lines = [header];
+        for (var d = 0; d < 7; d++) {
+          var s = state.selections[makeKey(state.year, state.month, state.week, d)] || {};
+          var bm = BREAKFAST_POOL.find(function (x) { return x.id === s.b; });
+          var dm = DINNER_POOL.find(function (x) { return x.id === s.d; });
+          lines.push(DAYS[d] + ": Sáng " + (bm ? bm.name : "—") + " | Tối " + (dm ? dm.name : "—"));
+        }
+        return lines.join("\n");
+      }
+
+      window.copyZaloText = function (scope) {
+        var text = buildZaloShareText(scope);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            alert("Đã copy nội dung để dán vào Zalo.");
+          }).catch(function () {
+            prompt("Copy nội dung dưới đây:", text);
+          });
+        } else {
+          prompt("Copy nội dung dưới đây:", text);
+        }
+      };
+
+      window.shareToZalo = function (scope) {
+        var text = buildZaloShareText(scope);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        if (navigator.share) {
+          navigator.share({ title: "Thực đơn gia đình", text: text }).catch(function () {});
+          return;
+        }
+        alert("Đã copy nội dung. Đang mở Zalo để bạn dán và gửi.");
+        window.location.href = "https://chat.zalo.me";
+      };
 
       window.changeMonth = function (delta) {
         state.month += delta;
@@ -806,8 +883,10 @@
           ? '<div class="banner success"><span>✅ Đã chốt đủ <strong>' + DAY_FULL[state.day] + '</strong>.</span><button onclick="selectDay(' + (state.day + 1) + ')">Ngày mai →</button></div>'
           : '<div class="banner"><span>📌 <strong>' + DAY_FULL[state.day] + " • Tuần " + (state.week + 1) + "</strong>: Sáng trứng gà, Tối không trứng.</span></div>";
 
+        var shareBar = '<div class="share-bar"><button class="btn-share" onclick="copyZaloText(\'day\')">📋 Copy ngày</button><button class="btn-share primary" onclick="shareToZalo(\'day\')">💬 Gửi Zalo ngày</button></div>';
+
         document.getElementById("tab-menu").innerHTML =
-          banner +
+          banner + shareBar +
           '<div class="section-header"><h3 class="section-title">1. Bữa Sáng</h3><span class="section-chip">Thiên về trứng gà</span></div>' +
           bOpts.map(function (item, i) { return renderMealCard(item, "b", i + 1, sel.b === item.id); }).join("") +
           '<div class="section-header"><h3 class="section-title">2. Chiều / Tối</h3><span class="section-chip ' + (dadHome ? "dad-home" : "") + '">' + (dadHome ? "Bố ăn tối (4ng)" : "Bố vắng (3ng)") + "</span></div>" +
@@ -830,9 +909,7 @@
             var milkCls = vals.milkMl < kid.milkMin ? "low" : (vals.milkMl > kid.milkMax ? "high" : "ok");
             var milkText = vals.milkMl < kid.milkMin
               ? "⚠️ Thiếu " + (kid.milkMin - vals.milkMl) + "ml so với mức tối thiểu"
-              : (vals.milkMl > kid.milkMax
-                ? "ℹ️ Cao hơn mức gợi ý (" + kid.milkMax + "ml)"
-                : "✅ Đạt chuẩn sữa hôm nay");
+              : (vals.milkMl > kid.milkMax ? "ℹ️ Cao hơn mức gợi ý (" + kid.milkMax + "ml)" : "✅ Đạt chuẩn sữa hôm nay");
             var milkRows = MILK_CATALOG.map(function (m) {
               return '<div class="milk-row"><div class="milk-info"><strong>' + m.name + "</strong><small>" + m.unit + " • " + m.ca + "mg Ca</small></div><div class=\"qty-ctrl\"><button class=\"qty-btn\" onclick=\"updateMilk('" + kid.id + "','" + m.id + "',-1)\">-</button><span class=\"qty-val\">" + (log[m.id] || 0) + '</span><button class="qty-btn" onclick="updateMilk(\'' + kid.id + "','" + m.id + '\',1)">+</button></div></div>';
             }).join("");
@@ -856,6 +933,7 @@
         }).join("");
         document.getElementById("tab-weekly").innerHTML =
           '<div class="banner"><span>📅 Thời khóa biểu <strong>Tuần ' + (state.week + 1) + "</strong>. Chạm để sửa.</span></div>" +
+          '<div class="share-bar"><button class="btn-share" onclick="copyZaloText(\'week\')">📋 Copy tuần</button><button class="btn-share primary" onclick="shareToZalo(\'week\')">💬 Gửi Zalo tuần</button></div>' +
           '<table class="timetable"><thead><tr><th>Thứ</th><th>Sáng</th><th>Tối</th></tr></thead><tbody>' + rows + "</tbody></table>";
       }
 
@@ -876,14 +954,10 @@
         var dayDataList = [];
         for (var d = 0; d < 7; d++) dayDataList.push(getDayShoppingData(d));
 
-        var weekEggs = 0, weekMilkMl = 0;
-        var cumMap = {};
-        var cumEggs = 0, cumMilkMl = 0;
-
+        var weekEggs = 0, weekMilkMl = 0, cumEggs = 0, cumMilkMl = 0, cumMap = {};
         dayDataList.forEach(function (dd) {
           weekEggs += dd.eggs;
           weekMilkMl += dd.milkMl;
-
           if (dd.day <= state.day) {
             cumEggs += dd.eggs;
             cumMilkMl += dd.milkMl;
@@ -895,19 +969,19 @@
           }
         });
 
-        var cumItems = Object.keys(cumMap).map(function (k) { return cumMap[k]; });
-
         var headerHtml =
           '<div class="shop-summary">' +
             '<div><strong>' + cumEggs + " / " + weekEggs + "</strong><span>Trứng (lũy kế / tuần)</span></div>" +
             '<div><strong>' + (cumMilkMl / 1000).toFixed(1) + " / " + (weekMilkMl / 1000).toFixed(1) + "L</strong><span>Sữa (lũy kế / tuần)</span></div>" +
           "</div>" +
+          '<div class="share-bar"><button class="btn-share" onclick="copyZaloText(\'shop\')">📋 Copy đi chợ</button><button class="btn-share primary" onclick="shareToZalo(\'shop\')">💬 Gửi Zalo đi chợ</button></div>' +
           '<div class="tip-filter">' +
             '<button class="filter-pill ' + (shopMode === "by_day" ? "active" : "") + '" onclick="setShopMode(\'by_day\')">Theo từng ngày + lũy kế</button>' +
             '<button class="filter-pill ' + (shopMode === "cumulative_to_day" ? "active" : "") + '" onclick="setShopMode(\'cumulative_to_day\')">Bảng lũy kế tới ' + DAYS[state.day] + "</button>" +
           "</div>";
 
         if (shopMode === "cumulative_to_day") {
+          var cumItems = Object.keys(cumMap).map(function (k) { return cumMap[k]; });
           var cumBody = cumItems.length === 0
             ? '<div class="locked-box">Chưa có nguyên liệu từ T2 tới ' + DAY_FULL[state.day] + ".</div>"
             : '<div class="day-shop-card is-selected-day">' +
@@ -922,9 +996,7 @@
           return;
         }
 
-        var runningMap = {};
-        var runningEggs = 0;
-
+        var runningMap = {}, runningEggs = 0;
         var cardsHtml = dayDataList.map(function (dd) {
           runningEggs += dd.eggs;
           dd.items.forEach(function (it) {
@@ -932,7 +1004,6 @@
             if (!runningMap[k]) runningMap[k] = { item: it.item, unit: it.unit, qty: 0 };
             runningMap[k].qty += it.qty;
           });
-
           var isSel = dd.day === state.day;
           var rows = dd.items.length === 0
             ? '<div class="tt-empty" style="font-size:12px;">Chưa chọn món cho ngày này.</div>'
@@ -947,10 +1018,7 @@
               }).join("");
 
           return '<div class="day-shop-card ' + (isSel ? "is-selected-day" : "") + '">' +
-            '<div class="day-shop-head">' +
-              '<span class="day-shop-title">' + DAY_FULL[dd.day] + (isSel ? " • Đang chọn" : "") + "</span>" +
-              '<span class="day-shop-meta">' + (dd.dadHome ? "4ng tối" : "3ng") + " • LK trứng: " + runningEggs + "</span>" +
-            "</div>" +
+            '<div class="day-shop-head"><span class="day-shop-title">' + DAY_FULL[dd.day] + (isSel ? " • Đang chọn" : "") + '</span><span class="day-shop-meta">' + (dd.dadHome ? "4ng tối" : "3ng") + " • LK trứng: " + runningEggs + "</span></div>" +
             rows +
           "</div>";
         }).join("");
